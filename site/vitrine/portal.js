@@ -267,6 +267,30 @@ const reais=value=>'R$ '+value.toLocaleString('pt-BR',{minimumFractionDigits:Num
 const toNumber=str=>Number(str.replaceAll('.','').replace(',','.'));
 $('choose').innerHTML=order.map(i=>'<button style="--ic:'+colors[i]+'" data-id="'+i+'">'+icon(i)+products[i].name+'</button>').join('');
 $('mobileProducts').innerHTML=order.map(i=>'<option value="'+i+'">Jarvis '+products[i].name+'</option>').join('');
+const roteiros=[
+ ['Escolha um produto da indústria','Confira os insumos da produção','Compare o custo com o estoque disponível'],
+ ['Encontre um produto no estoque','Consulte as vendas','Confira o movimento do caixa'],
+ ['Escolha uma empresa da carteira','Confira o próximo prazo','Identifique os documentos pendentes'],
+ ['Escolha um pedido de marketplace','Compare o valor da venda com o repasse','Confira a margem do pedido'],
+ ['Abra uma nota com divergência','Veja o cálculo de IBS e CBS por item','Consulte a regra que aponta o problema'],
+ ['Pesquise um tema contábil','Abra uma referência','Compare a orientação com a fonte'],
+ ['Escolha um indicador econômico','Consulte a cotação do dólar','Observe a variação no período'],
+ ['Abra a ficha de um colaborador','Consulte uma avaliação','Confira os pontos a desenvolver'],
+ ['Escolha um trabalhador','Confira os exames ocupacionais','Identifique o que vence primeiro'],
+ ['Confira o faturamento acumulado','Compare com o limite do MEI','Consulte a próxima obrigação']
+];
+const feitos=roteiros.map(()=>new Set());
+function montarRoteiro(i){
+ const lista=$('tarefas'),progresso=()=>{$('etapa').textContent=feitos[i].size+' de '+roteiros[i].length};
+ lista.replaceChildren();
+ roteiros[i].forEach((t,j)=>{
+   const label=document.createElement('label'),box=document.createElement('input');
+   box.type='checkbox';box.checked=feitos[i].has(j);
+   box.addEventListener('change',()=>{if(box.checked)feitos[i].add(j);else feitos[i].delete(j);progresso()});
+   label.append(box,t);lista.append(label);
+ });
+ progresso();
+}
 function updateOffers(keep=false){
   const p=products[selected],both=[4,7,8].includes(selected);
   const available=plans.filter(x=>x.id===selected&&(!both||(x.group==='escritorio')===office));
@@ -278,7 +302,7 @@ function updateOffers(keep=false){
   $('audience').hidden=!both;
   all('#audience button').forEach(b=>b.setAttribute('aria-pressed',office===(b.dataset.target==='office')));
   $('prodLogo').innerHTML=icon(selected);$('name').textContent='Jarvis '+p.name;
-  $('segment').textContent=descriptions[selected];$('testProduct').href=demonstracao(p);
+  $('segment').textContent=descriptions[selected];$('testProduct').href=demonstracao(p);montarRoteiro(selected);
   $('terms').textContent=annual?'Pagamento único por 12 meses':'Pagamento mensal';
   $('announcement').textContent='Jarvis '+p.name+' · '+(annual?'Anual':'Mensal')+' · '+available.length+' '+(available.length===1?'plano':'planos');
   $('rates').innerHTML=available.map(item=>{
