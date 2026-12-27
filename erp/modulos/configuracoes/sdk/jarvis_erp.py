@@ -1,5 +1,5 @@
 # © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-"""Jarvis ERP Simples — o cliente da API REST em Python (3.8+, só a biblioteca padrão).
+"""Jarvis ERP Core — o cliente da API REST em Python (3.8+, só a biblioteca padrão).
 
 GERADO por node ops/api/sdk.mjs a partir da especificação OpenAPI (web/simples/motor/api.js). Não edite à mão.
 API 1.0.0. Use de servidor para servidor: a chave e o client_secret dão acesso aos dados da empresa.

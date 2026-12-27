@@ -79,8 +79,8 @@ $$('form[data-contato]').forEach(f=>f.addEventListener('submit',async e=>{e.prev
   f.reset();ret.className='ret ok';ret.textContent=f.dataset.ok||'Mensagem enviada! Respondemos em até 1 dia útil.'}
  catch(x){ret.className='ret erro';ret.textContent=x.message}finally{b.disabled=false}}));
 // Assunto vindo do link (contato/?assunto=parceria)
-// ?produto=auditoria é o id antigo do Jarvis Reforma.
-const qs=new URLSearchParams(location.search),as=qs.get('assunto'),pq=qs.get('produto')==='auditoria'?'reforma-tributaria':qs.get('produto');if(as&&$('form[data-contato] select[name=assunto]'))$('form[data-contato] select[name=assunto]').value=as;
+// ?produto=auditoria é o id antigo do Jarvis Reforma e ?produto=erp-core, o do ERP até 27/12/2026.
+const qs=new URLSearchParams(location.search),as=qs.get('assunto'),pq={auditoria:'reforma-tributaria','erp-core':'erp'}[qs.get('produto')]||qs.get('produto');if(as&&$('form[data-contato] select[name=assunto]'))$('form[data-contato] select[name=assunto]').value=as;
 if(pq&&$('form[data-contato] select[name=produto]'))$('form[data-contato] select[name=produto]').value=pq;
 // Busca da ajuda pública
 const bq=$('#buscaAjuda');if(bq){const itens=$$('.faq details');bq.addEventListener('input',()=>{const t=bq.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\s+/).filter(w=>w.length>2);let n=0;

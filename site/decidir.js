@@ -40,10 +40,8 @@ export function recomendar(r, c) {
   const esc = r.perfil === 'escritorio';
   if (esc && quer.has('gestao')) { const e = n('empresas') || 1; por('escritorio', cabe(c.escritorio.planos, 'ate', e), `Sua carteira tem ${e} ${e === 1 ? 'empresa' : 'empresas'}.`); }
   if (!esc && quer.has('gestao')) {
-    const u = n('usuarios') || 1, core = r.industria || r.regime === 'outro';
-    let i = core ? 3 : quer.has('folha') || u > 5 ? 2 : quer.has('servicos') || u > 2 ? 1 : 0;
-    const motivo = r.industria ? 'Você produz: o Core tem o chão de fábrica, o MRP e a qualidade.' : r.regime === 'outro' ? 'O ERP Simples é feito para o Simples Nacional; fora dele, o Core atende.' : i === 2 ? (quer.has('folha') ? 'A folha e o ponto entram no Plus.' : `São ${u} usuários; o Completo vai até 5.`) : i === 1 ? (quer.has('servicos') ? 'Compras, ordens de serviço e contratos entram no Completo.' : `São ${u} usuários; o Essencial vai até 2.`) : `${u === 1 ? '1 usuário' : `${u} usuários`}, vendas, notas e o financeiro.`;
-    por('erp', c.erp.planos[i], motivo, core ? { nome: c.erp.nomeCore } : {});
+    const u = n('usuarios') || 1, plano = cabe(c.erp.planos, 'ate', u);
+    por('erp', plano, `${u === 1 ? '1 pessoa' : `${u} pessoas`} no sistema, com todos os módulos${r.industria ? ', inclusive a produção, o MRP e a qualidade' : ''}.`);
   }
   if (!esc && r.online) {
     const p = n('pedidos') || 1; let plano = cabe(c.ecommerce.planos, 'ate', p);

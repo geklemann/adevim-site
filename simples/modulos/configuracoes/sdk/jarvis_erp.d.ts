@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Jarvis ERP Simples — os tipos TypeScript do cliente da API REST (jarvis_erp.mjs).
+// Jarvis ERP Core — os tipos TypeScript do cliente da API REST (jarvis_erp.mjs).
 // GERADO por node ops/api/sdk.mjs a partir da especificação OpenAPI (web/simples/motor/api.js). Não edite à mão.
 // API 1.0.0.
 

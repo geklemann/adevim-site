@@ -4,12 +4,12 @@
 const {products,plans}=JSON.parse(document.getElementById('catalogo-jarvis').textContent);
 const $=id=>document.getElementById(id);
 const all=sel=>Array.from(document.querySelectorAll(sel));
-const order=[4,5,7,3,0,1,2,6,8,9];
-const colors=['#69eacf','#87afff','#bc98ff','#ffb266','#5cf3dc','#79c5ff','#93ecaa','#e3a7ff','#ffbb86','#83d2ff'];
+const order=[3,4,6,2,0,1,5,7,8];
+const colors=['#69eacf','#bc98ff','#ffb266','#5cf3dc','#79c5ff','#93ecaa','#e3a7ff','#ffbb86','#83d2ff'];
 const icon=i=>'<span class="icon" style="--ic:'+colors[i]+'">'+products[i].icon+'</span>';
 const focusProducts=order.slice(0,4);
 const sectors=['Conferência fiscal','Pesquisa contábil','Gestão de equipes','Lucro por pedido'];
-const descriptions=['Produção, custos e estoque da indústria','Vendas, estoque, caixa e notas fiscais','Prazos e documentos dos clientes','Repasses e margem por marketplace','Conferência de IBS e CBS por item','Roteiros e referências contábeis','Indicadores econômicos e câmbio','Avaliação e desenvolvimento de equipes','Exames, treinamentos e EPIs','Orçamentos, agenda e recebimentos'];
+const descriptions=['Vendas, notas, estoque, financeiro e produção','Prazos e documentos dos clientes','Repasses e margem por marketplace','Conferência de IBS e CBS por item','Roteiros e referências contábeis','Indicadores econômicos e câmbio','Avaliação e desenvolvimento de equipes','Exames, treinamentos e EPIs','Orçamentos, agenda e recebimentos'];
 const stories=all('.story'), artwork=all('.visual');
 $('chapters').innerHTML=focusProducts.map((i,k)=>{
   const p=products[i];
@@ -166,10 +166,9 @@ new ResizeObserver(resize).observe($('show'));
 resize();playback(paused);
 
 // O coração usa o mesmo conjunto de produtos e endereços do catálogo.
-const wheel=[0,4,5,7,3,1,2,6,8,9];
+const wheel=[0,3,4,6,2,1,5,7,8];
 const profiles=[
-  ['O coração do Jarvis.','Do chão de fábrica à entrega, o ERP Core reúne produção, estoque, qualidade e custos. Compare o que você planejou com o que cada lote realmente custou.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros nove sistemas.'],
-  ['Da venda ao caixa.','Registre o pedido, consulte o estoque e emita a nota. Quando o pagamento entrar, confira o recebimento no extrato bancário.','O ponto de venda também funciona sem internet.'],
+  ['O coração do Jarvis.','Do pedido ao chão de fábrica, o ERP Core reúne vendas, notas, estoque, financeiro e produção. O ponto de venda também funciona sem internet.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros oito sistemas.'],
   ['Cada cliente no prazo.','Organize contabilidade, escrita fiscal e folha por cliente. Veja qual documento falta, quem responde pela tarefa e quando ela vence.','O cliente envia documentos pelo portal e acompanha o protocolo.'],
   ['Quanto ficou para a loja?','Confira o repasse de cada venda no Mercado Livre, na Shopee e no Magalu. Entenda o peso das tarifas e do frete na sua margem.','Compare o resultado por pedido, anúncio e canal.'],
   ['Do erro à correção.','Antes de emitir ou depois de receber uma NF-e, localize divergências de IBS e CBS. Veja os campos identificados em destaque no XML e os itens marcados no DANFE.','O relatório de correção mostra o que precisa de revisão.'],
@@ -179,9 +178,9 @@ const profiles=[
   ['Proteção no dia a dia.','Veja quais exames ocupacionais vencem primeiro. Acompanhe os treinamentos obrigatórios e registre a entrega de equipamentos de proteção.','A equipe pode assinar a ficha de EPI pelo celular.'],
   ['Do orçamento ao Pix.','Envie o orçamento por link, agende o serviço e emita o recibo. Veja o que ainda falta receber e como fechou o caixa do mês.','Acompanhe também o DAS e o limite anual de faturamento.']
 ];
-const points=[[50,43],[26,25],[42,30],[58,30],[74,25],[77,44],[66,58],[50,70],[34,58],[23,44]];
-const sprites=['0 0','50% 0','100% 0','','','','0 100%','','50% 100%','100% 100%'];
-const ids=['core','erp','escritorio','ecommerce','reforma','normas','economia','pessoas','seguranca','mei'];
+const points=[[50,43],[29,25],[50,20],[71,25],[78,45],[67,62],[50,70],[33,62],[22,45]];
+const sprites=['0 0','100% 0','','','','0 100%','','50% 100%','100% 100%'];
+const ids=['core','escritorio','ecommerce','reforma','normas','economia','pessoas','seguranca','mei'];
 const pulseSection=$('pratica');
 $('nodes').innerHTML=wheel.map((i,k)=>{
   const [x,y]=points[k], name='Jarvis '+products[i].name;
@@ -262,14 +261,13 @@ new IntersectionObserver(([e])=>{inView=e.intersectionRatio>=.35;runWheel()},{th
 setPlay(playing);selectProduct(0);
 
 // A tabela mensal e a anual têm uma única fonte. O total publicado do ano é o valor cobrado.
-let selected=4,annual=false,office=false;
+let selected=3,annual=false,office=false;
 const reais=value=>'R$ '+value.toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});
 const toNumber=str=>Number(str.replaceAll('.','').replace(',','.'));
 $('choose').innerHTML=order.map(i=>'<button style="--ic:'+colors[i]+'" data-id="'+i+'">'+icon(i)+products[i].name+'</button>').join('');
 $('mobileProducts').innerHTML=order.map(i=>'<option value="'+i+'">Jarvis '+products[i].name+'</option>').join('');
 const roteiros=[
- ['Escolha um produto da indústria','Confira os insumos da produção','Compare o custo com o estoque disponível'],
- ['Encontre um produto no estoque','Consulte as vendas','Confira o movimento do caixa'],
+ ['Encontre um produto no estoque','Consulte as vendas e o caixa','Compare o custo da produção com o planejado'],
  ['Escolha uma empresa da carteira','Confira o próximo prazo','Identifique os documentos pendentes'],
  ['Escolha um pedido de marketplace','Compare o valor da venda com o repasse','Confira a margem do pedido'],
  ['Abra uma nota com divergência','Veja o cálculo de IBS e CBS por item','Consulte a regra que aponta o problema'],
@@ -292,7 +290,7 @@ function montarRoteiro(i){
  progresso();
 }
 function updateOffers(keep=false){
-  const p=products[selected],both=[4,7,8].includes(selected);
+  const p=products[selected],both=[3,6,7].includes(selected);
   const available=plans.filter(x=>x.id===selected&&(!both||(x.group==='escritorio')===office));
   const expanded=keep?all('#rates details[open]').map(x=>x.dataset.key):[];
   $('planos').style.setProperty('--tone',colors[selected]);
@@ -327,7 +325,7 @@ function destino() {
   if (Object.hasOwn(antigo,hash)) location.replace('#'+antigo[hash]);
   if (hash==='academia') location.replace(products[0].base+'academia/');
   if (hash.startsWith('planos/')) {
-    const id=products.findIndex(p=>p.slug===hash.slice(7));
+    const id=products.findIndex(p=>p.slug===(hash.slice(7)==='erp-core'?'erp':hash.slice(7)));
     if (id>=0) openPrice(id);
     $('planos').scrollIntoView({behavior:'instant'});
   }
