@@ -6,6 +6,20 @@
 const cabe = (planos, chave, n) => planos.find((p) => p[chave] === null || p[chave] >= n) || null;
 
 /**
+ * O histórico medido de um sistema: um item por dia, do mais antigo ao de hoje. Dia sem linha (ou sem teste) é "nada":
+ * sem medição, nunca "no ar". linhas: [{ dia, testes, respondeu }]; hoje: 'AAAA-MM-DD'.
+ */
+export function historicoDispo(linhas, hoje, dias = 90) {
+  const por = new Map(linhas.map((l) => [l.dia, l])), t0 = Date.parse(`${hoje}T12:00:00Z`);
+  const barras = Array.from({ length: dias }, (_, i) => {
+    const dia = new Date(t0 - (dias - 1 - i) * 864e5).toISOString().slice(0, 10), l = por.get(dia), testes = l?.testes || 0, respondeu = l?.respondeu || 0;
+    return { dia, testes, respondeu, estado: !testes ? 'nada' : respondeu === testes ? 'ok' : 'parte' };
+  });
+  const medidos = barras.filter((b) => b.testes);
+  return { barras, medidos: medidos.length, comFalha: medidos.filter((b) => b.estado === 'parte').length, testes: medidos.reduce((s, b) => s + b.testes, 0), respondeu: medidos.reduce((s, b) => s + b.respondeu, 0) };
+}
+
+/**
  * r: { perfil: 'empresa'|'escritorio'|'mei', regime: 'simples'|'outro', industria, online, pedidos, pessoas, usuarios,
  *      empresas, documentos, quer: ['gestao','notas','normas','pessoas','seguranca','economia','folha','servicos','nfse'] }
  * c: o catálogo { produto: { nome, planos: [{ id, nome, m, ate }] } , adicionais }
@@ -130,8 +144,20 @@ ${g ? `<section class="dc-ret"><h3>Quanto precisa render</h3><p class="dc-pag">O
     };
     $('[data-dispo-de-novo]').addEventListener('click', rodar);
     rodar();
+    const ler = (f) => (cfg.supabaseUrl ? fetch(`${cfg.supabaseUrl}/rest/v1/rpc/${f}`, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then((r) => (r.ok ? r.json() : Promise.reject())) : Promise.reject());
+    const histRes = $('[data-dispo-hist-res]'), num = (n) => n.toLocaleString('pt-BR'), pl = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
+    ler('disponibilidade_historico').then((l) => {
+      if (!l.length) { histRes.textContent = 'A medição começou agora: o primeiro dia aparece aqui em instantes.'; return; }
+      const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }), dataBR = (d) => d.split('-').reverse().join('/');
+      histRes.textContent = `Medido desde ${dataBR(l.reduce((m, x) => (x.dia < m ? x.dia : m), hoje))}. Os dias anteriores não têm medição.`;
+      for (const li of $$('[data-hist]')) {
+        const x = historicoDispo(l.filter((y) => y.alvo === li.dataset.hist), hoje);
+        const frase = !x.medidos ? 'Sem medição' : `${pl(x.respondeu, 'resposta', 'respostas')} em ${pl(x.testes, 'teste', 'testes')} · ${x.comFalha ? pl(x.comFalha, 'dia com falha', 'dias com falha') : 'nenhum dia com falha'}`;
+        li.insertAdjacentHTML('beforeend', `<span>${frase}</span><div aria-hidden="true">${x.barras.map((b) => `<i data-e="${b.estado}" title="${dataBR(b.dia)}: ${b.testes ? `${b.respondeu} de ${b.testes} testes responderam` : 'sem medição'}"></i>`).join('')}</div>`);
+      }
+    }).catch(() => { histRes.textContent = 'Não foi possível ler o histórico agora.'; });
     const avisos = $('[data-dispo-avisos]');
-    (cfg.supabaseUrl ? fetch(`${cfg.supabaseUrl}/rest/v1/rpc/plataforma_avisos_ativos`, { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then((r) => (r.ok ? r.json() : Promise.reject())) : Promise.reject())
+    ler('plataforma_avisos_ativos')
       .then((l) => { avisos.innerHTML = l.length ? l.map((a) => `<p>${esc(a.texto)}${a.fim ? ` <small>até ${new Date(a.fim).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</small>` : ''}</p>`).join('') : '<p>Nenhum aviso nem manutenção agora.</p>'; })
       .catch(() => { avisos.innerHTML = '<p>Não foi possível ler os avisos agora.</p>'; });
   }
