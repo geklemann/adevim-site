@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › a varredura da pasta (sem rede; testes/aud_coletor_programa.test.mjs): os XML e ZIP da pasta e das
+// Coletor Adevim › a varredura da pasta (sem rede; testes/aud_coletor_programa.test.mjs): os XML e ZIP da pasta e das
 // subpastas, o que mudou desde a última volta (tamanho e data, sem abrir), a abertura (o ZIP aqui mesmo), o hash de cada
 // XML (o SHA-256 do texto em UTF-8, o mesmo que o servidor confere) e o estado em disco (o que já foi lido e enviado,
 // sem o conteúdo). As regras de "o que entra" e "o que mudou" são as mesmas da pasta ligada no navegador

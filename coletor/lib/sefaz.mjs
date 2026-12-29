@@ -1,25 +1,25 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › o modo SEFAZ (26/11/2026, decisão do dono): a busca das notas destinadas à empresa na SEFAZ roda AQUI,
+// Coletor Adevim › o modo SEFAZ (26/11/2026, decisão do dono): a busca das notas destinadas à empresa na SEFAZ roda AQUI,
 // no computador da empresa, com o certificado A1 dela. Motivo: a SEFAZ (IIS) pede o certificado do cliente por
-// renegociação TLS e o servidor do Jarvis (Deno/rustls) não renegocia — a Maral recebeu "Connection reset by peer". O Node
+// renegociação TLS e o servidor do Adevim (Deno/rustls) não renegocia — a Maral recebeu "Connection reset by peer". O Node
 // (OpenSSL) renegocia: https.request com pfx e passphrase.
 //
 // Uma volta:
-//   1. pergunta ao Jarvis (função reforma-coletor, ação sefaz_estado, com o token jvc_ da empresa) onde a empresa busca, o
+//   1. pergunta ao Adevim (função reforma-coletor, ação sefaz_estado, com o token jvc_ da empresa) onde a empresa busca, o
 //      CNPJ, a UF, o ambiente, o NSU de onde parou de cada serviço, a hora da próxima consulta permitida, as manifestações
 //      na fila e as notas que pedem o XML completo;
 //   2. para cada serviço vencido (NF-e e, se ligado, CT-e): o laço de lotes da captura (o mesmo baixarLotes do servidor),
-//      cada lote mandado ao Jarvis na hora (ação sefaz_lote), que grava em cap_documentos/cap_nsu pelo mesmo
+//      cada lote mandado ao Adevim na hora (ação sefaz_lote), que grava em cap_documentos/cap_nsu pelo mesmo
 //      cap_registrar_consulta e confere os XML completos; respeita a espera de 1 hora depois de 137/656 e do fim da fila
 //      (NT 2014.002) e um máximo de consultas por hora (padrão 20 por serviço);
 //   3. a manifestação do destinatário: o evento assinado AQUI (XMLDSig RSA-SHA1 com a chave do .pfx) e o retorno mandado
-//      ao Jarvis (sefaz_evento); o que não chegou ao Jarvis fica guardado e vai na próxima volta;
+//      ao Adevim (sefaz_evento); o que não chegou ao Adevim fica guardado e vai na próxima volta;
 //   4. o XML completo das notas com ciência (consChNFe), dentro da mesma cota;
-//   5. a situação das chaves que o Jarvis Reforma pediu (consSitNFe na SEFAZ autorizadora da UF da chave, 01/12/2026): a
-//      chave citada existe? foi cancelada? As respostas vão ao Jarvis (ação sefaz_situacao); 656 (consumo indevido) para.
+//   5. a situação das chaves que o Adevim Reforma pediu (consSitNFe na SEFAZ autorizadora da UF da chave, 01/12/2026): a
+//      chave citada existe? foi cancelada? As respostas vão ao Adevim (ação sefaz_situacao); 656 (consumo indevido) para.
 //   6. (2.5.0) o XML completo que chegou e ainda não está nas pastas da empresa é gravado na pasta de baixados
-//      (dep.salvar, lib/pastas.mjs › salvarDocumentos), depois que o Jarvis recebeu: a pasta fica completa.
-// A rede e o Jarvis entram por parâmetro (o teste usa de mentira). Nada do XML nem da senha vai para o log.
+//      (dep.salvar, lib/pastas.mjs › salvarDocumentos), depois que o Adevim recebeu: a pasta fica completa.
+// A rede e o Adevim entram por parâmetro (o teste usa de mentira). Nada do XML nem da senha vai para o log.
 import https from 'node:https';
 import tls from 'node:tls';
 import crypto from 'node:crypto';
@@ -82,7 +82,7 @@ export function assinarEvento(envEvento, cert) {
 }
 
 // ───────────────────────── um lote ─────────────────────────
-/** Um lote de distribuição (NF-e, CT-e ou NFS-e do ADN): os documentos descompactados, sem ler (quem lê é o Jarvis). */
+/** Um lote de distribuição (NF-e, CT-e ou NFS-e do ADN): os documentos descompactados, sem ler (quem lê é o Adevim). */
 export async function consultarLote(rede, s, servico, ultNsu) {
   const ambiente = s.ambiente || 'producao';
   const abrir = async (itens) => {
@@ -105,7 +105,7 @@ export async function consultarLote(rede, s, servico, ultNsu) {
 
 /**
  * O lote em partes que cabem num envio (até ~4,5 MB): cada parte leva os seus documentos e um "retorno" com o maior NSU dela
- * (como um lote menor, cStat 138); a última leva o retorno de verdade. O NSU no Jarvis só anda para a frente, então a ordem
+ * (como um lote menor, cStat 138); a última leva o retorno de verdade. O NSU no Adevim só anda para a frente, então a ordem
  * importa e é preservada.
  */
 export function partirLote(lote, bytesMax = PADROES.bytesPorEnvio) {
@@ -150,10 +150,10 @@ export function vencido(n = {}, s = {}, estado, servico, agora) {
 
 async function chamar(enviar, corpo) {
   let res;
-  try { res = await enviar(corpo); } catch (e) { return { parou: { acao: 'esperar', motivo: `Sem rede com o Jarvis: ${e?.message || e}` } }; }
+  try { res = await enviar(corpo); } catch (e) { return { parou: { acao: 'esperar', motivo: `Sem rede com o Adevim: ${e?.message || e}` } }; }
   const c = classificar(res.status, res.corpo);
   if (c.acao === 'ok') return { corpo: res.corpo };
-  if (c.acao === 'dividir') return { parou: { acao: 'esperar', motivo: 'O Jarvis recusou um envio grande demais.' } };
+  if (c.acao === 'dividir') return { parou: { acao: 'esperar', motivo: 'O Adevim recusou um envio grande demais.' } };
   return { parou: c.acao === 'descartar' ? { acao: 'esperar', motivo: c.motivo } : c };
 }
 
@@ -169,7 +169,7 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
   const r = { servicos: [], eventos: 0, baixados: 0, situacoes: 0, salvos: 0, parou: null, resumo: '' };
   const salvar = (docs) => { if (!dep.salvar) return; try { r.salvos += Number(dep.salvar(docs)) || 0; } catch (err) { log(`Não gravei na pasta o XML que veio da SEFAZ: ${err.message}`); } };
 
-  // 0) retornos de manifestação que não chegaram ao Jarvis na volta passada
+  // 0) retornos de manifestação que não chegaram ao Adevim na volta passada
   for (const ev of [...estado.eventos]) {
     const x = await chamar(dep.enviar, { ...base, acao: 'sefaz_evento', ...ev });
     if (x.parou) { r.parou = x.parou; break; }
@@ -177,13 +177,13 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
   }
   if (r.parou) return fim(r, estado, agora);
 
-  // 1) o que o Jarvis quer
+  // 1) o que o Adevim quer
   const e = await chamar(dep.enviar, { ...base, acao: 'sefaz_estado' });
   if (e.parou) { r.parou = e.parou; return fim(r, estado, agora); }
   const s = e.corpo?.sefaz || {};
-  if (s.onde_buscar !== 'coletor') { r.resumo = 'SEFAZ: esta empresa busca pelo servidor do Jarvis (a opção "onde buscar" em Empresas e certificados); o Coletor não consulta.'; estado.ultima = new Date(agora()).toISOString(); return r; }
-  if (!s.ligada) { r.resumo = 'SEFAZ: a captura desta empresa está desligada no Jarvis.'; estado.ultima = new Date(agora()).toISOString(); return r; }
-  if (!s.cnpj) { r.resumo = 'SEFAZ: a empresa não tem CNPJ no Jarvis.'; return r; }
+  if (s.onde_buscar !== 'coletor') { r.resumo = 'SEFAZ: esta empresa busca pelo servidor do Adevim (a opção "onde buscar" em Empresas e certificados); o Coletor não consulta.'; estado.ultima = new Date(agora()).toISOString(); return r; }
+  if (!s.ligada) { r.resumo = 'SEFAZ: a captura desta empresa está desligada no Adevim.'; estado.ultima = new Date(agora()).toISOString(); return r; }
+  if (!s.cnpj) { r.resumo = 'SEFAZ: a empresa não tem CNPJ no Adevim.'; return r; }
 
   const pendentes = (s.servicos || []).map((sv) => ({ sv, v: vencido(s.nsu?.[sv], s, estado, sv, agora()) })).filter((x) => x.v.vencido);
   // 18/12/2026 (2.7.2): as filiais sem cadastro próprio no ADN, cada CNPJ com o seu NSU (a espera de cada uma é dela)
@@ -193,7 +193,7 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
   if (!temTrabalho) return fim(r, estado, agora);
 
   // 2) o certificado e a rede (só quando há o que fazer)
-  // a fila de manifestações já saiu do Jarvis como "enviada": a que não for mandada volta para a fila (devolver)
+  // a fila de manifestações já saiu do Adevim como "enviada": a que não for mandada volta para a fila (devolver)
   const manifestacoes = [...(s.manifestacoes || [])];
   const devolverFila = async () => {
     for (const m of manifestacoes.splice(0)) {
@@ -219,18 +219,18 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
       r.eventos++;
       const x = await chamar(dep.enviar, { ...base, acao: 'sefaz_evento', ...ret });
       if (x.parou) {
-        // o Jarvis não recebeu: o retorno fica guardado; as que faltam mandar voltam para a fila na próxima volta
+        // o Adevim não recebeu: o retorno fica guardado; as que faltam mandar voltam para a fila na próxima volta
         estado.eventos.push(ret, ...manifestacoes.splice(0).map((y) => ({ id: y.id, devolver: true })));
         r.parou = x.parou;
       }
     }
-    // 2b) distribuição. cnpj: a filial (o lote leva o CNPJ consultado; o Jarvis grava as notas na empresa e o NSU na filial)
+    // 2b) distribuição. cnpj: a filial (o lote leva o CNPJ consultado; o Adevim grava as notas na empresa e o NSU na filial)
     const distribuirUm = async (sv, ultNsu, cnpj = null) => {
       const livre = cota(estado, sv, max, agora());
       const marca = cnpj ? { servico: sv, cnpj } : { servico: sv };
       if (!livre) { r.servicos.push({ ...marca, pulado: 'cota' }); return true; }
       const sc = cnpj ? { ...s, cnpj } : s;
-      let pedido = Number(ultNsu || 0); // o NSU pedido (a idempotência do Jarvis é por ele)
+      let pedido = Number(ultNsu || 0); // o NSU pedido (a idempotência do Adevim é por ele)
       const res = await D.baixarLotes({
         ultNsu: pedido,
         maxLotes: Math.min(D.LOTES_POR_CHAMADA, livre),
@@ -239,7 +239,7 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
           let de = pedido;
           for (const p of partirLote(lote)) {
             const x = await chamar(dep.enviar, { ...base, acao: 'sefaz_lote', servico: sv, ambiente: s.ambiente || 'producao', nsu_de: de, ...(cnpj ? { cnpj } : {}), ...p });
-            if (x.parou) { const err = new Error(x.parou.motivo || 'O Jarvis não recebeu o lote.'); err.parou = x.parou; throw err; }
+            if (x.parou) { const err = new Error(x.parou.motivo || 'O Adevim não recebeu o lote.'); err.parou = x.parou; throw err; }
             salvar(p.documentos);
             de = Math.max(de, Number(p.ret.ultNSU) || 0);
           }
@@ -268,7 +268,7 @@ export async function umaVoltaSefaz(cfg, estado, dep) {
         r.baixados++;
       } catch (err) { log(`XML completo de uma nota: ${explicarFalha(err)}`); }
     }
-    // 2d) a situação das chaves que o Jarvis Reforma pediu (consSitNFe ou, desde 04/12/2026, consSitCTe, na autorizadora
+    // 2d) a situação das chaves que o Adevim Reforma pediu (consSitNFe ou, desde 04/12/2026, consSitCTe, na autorizadora
     // da UF de cada chave). Depois do consumo indevido (656 na NF-e, 678 no CT-e) o resto fica para depois.
     const respostas = [];
     for (const chave of r.parou ? [] : (s.situacoes || []).slice(0, PADROES.situacoesPorVolta)) {
@@ -331,5 +331,5 @@ export function resumoSefaz(r) {
   if (r.baixados) partes.push(`${r.baixados} XML completo(s) baixado(s)`);
   if (r.salvos) partes.push(`${r.salvos} XML gravado(s) na pasta (não estavam lá)`);
   const txt = partes.length ? `SEFAZ: ${partes.join('; ')}.` : 'SEFAZ: nada a fazer agora.';
-  return r.parou ? `${txt} Parou: ${r.parou.motivo || 'o Jarvis não respondeu'}.` : txt;
+  return r.parou ? `${txt} Parou: ${r.parou.motivo || 'o Adevim não respondeu'}.` : txt;
 }

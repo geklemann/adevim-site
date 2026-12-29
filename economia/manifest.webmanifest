@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Jarvis Economia — a economia do Brasil e do mundo",
-  "short_name": "Jarvis Economia",
+  "name": "Adevim Economia — a economia do Brasil e do mundo",
+  "short_name": "Adevim Economia",
   "description": "Os indicadores oficiais, as projeções, as notícias por tema, aulas, simuladores e alertas da economia para o empresário. Conteúdo educativo.",
   "start_url": "./",
   "scope": "./",
@@ -14,13 +14,13 @@
   "dir": "ltr",
   "categories": ["business", "finance", "education", "news"],
   "icons": [
-    { "src": "../brand/jarvis.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "../brand/jarvis-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "../brand/jarvis-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "../brand/jarvis-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "../brand/adevim.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "../brand/adevim-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../brand/adevim-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../brand/adevim-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Notícias por tema", "short_name": "Notícias", "url": "./#/economia/movimentos/noticias", "icons": [{ "src": "../brand/jarvis-192.png", "sizes": "192x192" }] },
-    { "name": "Simuladores", "short_name": "Simular", "url": "./#/economia/utilitarios/simuladores", "icons": [{ "src": "../brand/jarvis-192.png", "sizes": "192x192" }] }
+    { "name": "Notícias por tema", "short_name": "Notícias", "url": "./#/economia/movimentos/noticias", "icons": [{ "src": "../brand/adevim-192.png", "sizes": "192x192" }] },
+    { "name": "Simuladores", "short_name": "Simular", "url": "./#/economia/utilitarios/simuladores", "icons": [{ "src": "../brand/adevim-192.png", "sizes": "192x192" }] }
   ]
 }

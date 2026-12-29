@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › leitor de ZIP sem dependências (node:zlib): os ZIP da pasta são abertos AQUI, no computador da
-// empresa, e só os XML de dentro vão para o Jarvis. Métodos 0 (armazenado) e 8 (deflate), ZIP dentro de ZIP (até 3
+// Coletor Adevim › leitor de ZIP sem dependências (node:zlib): os ZIP da pasta são abertos AQUI, no computador da
+// empresa, e só os XML de dentro vão para o Adevim. Métodos 0 (armazenado) e 8 (deflate), ZIP dentro de ZIP (até 3
 // níveis), contra o "zip bomba": no máximo 20.000 arquivos e 512 MB descompactados. Sem ZIP64 e sem senha (erro com o
 // nome do arquivo). Formato: APPNOTE.TXT da PKWARE (4.3.7, 4.3.12 e 4.3.16).
 import zlib from 'node:zlib';

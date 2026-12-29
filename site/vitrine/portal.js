@@ -14,7 +14,7 @@ const stories=all('.story'), artwork=all('.visual');
 $('chapters').innerHTML=focusProducts.map((i,k)=>{
   const p=products[i];
   stories[k].querySelector('.kicker').insertAdjacentHTML('afterbegin',p.icon);
-  return '<a class="track" style="--ic:'+colors[i]+'" href="#pratica" data-show="'+i+'">'+icon(i)+'<div><strong><span>Jarvis </span>'+p.name+'</strong><small>'+sectors[k]+'</small></div></a>';
+  return '<a class="track" style="--ic:'+colors[i]+'" href="#pratica" data-show="'+i+'">'+icon(i)+'<div><strong><span>Adevim </span>'+p.name+'</strong><small>'+sectors[k]+'</small></div></a>';
 }).join('');
 // Quatro cenas, em um único relógio. A aba em segundo plano não consome quadros.
 const tracks=all('.track'), stage=$('stage'), sky=$('sky'), ctx=sky.getContext('2d');
@@ -159,7 +159,7 @@ resize();playback(paused);
 // O coração usa o mesmo conjunto de produtos e endereços do catálogo.
 const wheel=[0,3,4,6,2,1,5,7,8];
 const profiles=[
-  ['O coração do Jarvis.','Do pedido ao chão de fábrica, o ERP Core reúne vendas, notas, estoque, financeiro e produção. O ponto de venda também funciona sem internet.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros oito sistemas.'],
+  ['O coração do Adevim.','Do pedido ao chão de fábrica, o ERP Core reúne vendas, notas, estoque, financeiro e produção. O ponto de venda também funciona sem internet.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros oito sistemas.'],
   ['Cada cliente no prazo.','Organize contabilidade, escrita fiscal e folha por cliente. Veja qual documento falta, quem responde pela tarefa e quando ela vence.','O cliente envia documentos pelo portal e acompanha o protocolo.'],
   ['Quanto ficou para a loja?','Confira o repasse de cada venda no Mercado Livre, na Shopee e no Magalu. Entenda o peso das tarifas e do frete na sua margem.','Compare o resultado por pedido, anúncio e canal.'],
   ['Do erro à correção.','Antes de emitir ou depois de receber uma NF-e, localize divergências de IBS e CBS. Veja os campos identificados em destaque no XML e os itens marcados no DANFE.','O relatório de correção mostra o que precisa de revisão.'],
@@ -174,7 +174,7 @@ const sprites=['0 0','100% 0','','','','0 100%','','50% 100%','100% 100%'];
 const ids=['core','escritorio','ecommerce','reforma','normas','economia','pessoas','seguranca','mei'];
 const pulseSection=$('pratica');
 $('nodes').innerHTML=wheel.map((i,k)=>{
-  const [x,y]=points[k], name='Jarvis '+products[i].name;
+  const [x,y]=points[k], name='Adevim '+products[i].name;
   return '<button class="node node-'+ids[i]+'" style="--x:'+x+'%;--y:'+y+'%;--color:'+colors[i]+';--pos:'+sprites[i]+'" title="'+name+'" aria-label="'+name+'" aria-controls="slides"><span class="orb"></span>'+(i===0?'<b>ERP Core</b>':'')+'</button>'
 }).join('');
 $('wires').innerHTML=points.slice(1).map(([x,y],n)=>{
@@ -182,7 +182,7 @@ $('wires').innerHTML=points.slice(1).map(([x,y],n)=>{
   return '<g style="--color:'+colors[wheel[n+1]]+';--d:'+(-n*.18)+'s"><path d="'+d+'"/><path class="charge" pathLength="100" d="'+d+'"/></g>'
 }).join('');
 $('slides').innerHTML=wheel.map(i=>{
-  const name='Jarvis '+products[i].name,[title,summary,detail]=profiles[i];
+  const name='Adevim '+products[i].name,[title,summary,detail]=profiles[i];
   return '<article class="slide" style="--color:'+colors[i]+'"><div class="kicker">'+products[i].icon+name+'</div><h2>'+title+'</h2><p>'+summary+'</p><p class="future">'+detail+'</p><a href="'+products[i].href+'">Conhecer o '+name+'</a><a href="#planos" data-price="'+i+'">Ver preços</a></article>'
 }).join('');
 const nodes=all('.node'),slides=all('.slide'),wires=all('#wires g');
@@ -255,7 +255,7 @@ let selected=3,annual=false,office=false;
 const reais=value=>'R$ '+value.toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});
 const toNumber=str=>Number(str.replaceAll('.','').replace(',','.'));
 $('choose').innerHTML=order.map(i=>'<button style="--ic:'+colors[i]+'" data-id="'+i+'">'+icon(i)+products[i].name+'</button>').join('');
-$('mobileProducts').innerHTML=order.map(i=>'<option value="'+i+'">Jarvis '+products[i].name+'</option>').join('');
+$('mobileProducts').innerHTML=order.map(i=>'<option value="'+i+'">Adevim '+products[i].name+'</option>').join('');
 const roteiros=[
  ['Encontre um produto no estoque','Consulte as vendas e o caixa','Compare o custo da produção com o planejado'],
  ['Escolha uma empresa da carteira','Confira o próximo prazo','Identifique os documentos pendentes'],
@@ -289,10 +289,10 @@ function updateOffers(keep=false){
   all('#billing button').forEach(b=>b.setAttribute('aria-pressed',annual===(b.dataset.bill==='year')));
   $('audience').hidden=!both;
   all('#audience button').forEach(b=>b.setAttribute('aria-pressed',office===(b.dataset.target==='office')));
-  $('prodLogo').innerHTML=icon(selected);$('name').textContent='Jarvis '+p.name;
+  $('prodLogo').innerHTML=icon(selected);$('name').textContent='Adevim '+p.name;
   $('segment').textContent=descriptions[selected];$('testProduct').href=demonstracao(p);montarRoteiro(selected);
   $('terms').textContent=annual?'Pagamento único por 12 meses':'Pagamento mensal';
-  $('announcement').textContent='Jarvis '+p.name+' · '+(annual?'Anual':'Mensal')+' · '+available.length+' '+(available.length===1?'plano':'planos');
+  $('announcement').textContent='Adevim '+p.name+' · '+(annual?'Anual':'Mensal')+' · '+available.length+' '+(available.length===1?'plano':'planos');
   $('rates').innerHTML=available.map(item=>{
     const total=toNumber(item.annual),saving=toNumber(item.price)*12-total;
     const priceHtml=annual?'<strong>R$ '+item.annual+' <small>/ ano</small></strong><span>≈ '+reais(total/12)+'/mês</span>':'<strong>R$ '+item.price+' <small>/ mês</small></strong>';

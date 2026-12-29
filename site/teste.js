@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 // O formulário de /teste-gratis/ (site/teste.mjs): guarda o nome da empresa e o e-mail SÓ neste navegador e abre a criação da
-// conta no Jarvis Reforma (comum/casca/teste_gratis.js lê). Com os testes desligados na Central, mostra o contato.
+// conta no Adevim Reforma (comum/casca/teste_gratis.js lê). Com os testes desligados na Central, mostra o contato.
 export function validarPedido({ empresa, email } = {}) {
   const e = String(empresa || '').trim().replace(/\s+/g, ' ').slice(0, 120), m = String(email || '').trim().toLowerCase();
   if (e.length < 2) return { erro: 'Digite o nome da empresa.', campo: 'empresa' };

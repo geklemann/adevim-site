@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis: o programa do computador da empresa, com dois modos (os dois podem ficar ligados juntos):
-//   • PASTA (Jarvis Reforma › Ligar uma pasta): vigia a pasta dos XML recebidos e emitidos (com as subpastas), abre os ZIP
-//     aqui mesmo e manda só os XML novos para a função reforma-coletor, que confere com as regras do Jarvis Reforma;
+// Coletor Adevim: o programa do computador da empresa, com dois modos (os dois podem ficar ligados juntos):
+//   • PASTA (Adevim Reforma › Ligar uma pasta): vigia a pasta dos XML recebidos e emitidos (com as subpastas), abre os ZIP
+//     aqui mesmo e manda só os XML novos para a função reforma-coletor, que confere com as regras do Adevim Reforma;
 //   • SEFAZ (desde 26/11/2026): busca na SEFAZ as notas destinadas à empresa (Distribuição DF-e da NF-e e do CT-e), com o
-//     certificado A1 que fica SÓ neste computador, e manda o que chegou ao Jarvis (Notas da SEFAZ); faz também a
-//     manifestação do destinatário (assinada aqui). Pelo servidor do Jarvis a SEFAZ não aceita o certificado (ela pede por
+//     certificado A1 que fica SÓ neste computador, e manda o que chegou ao Adevim (Notas da SEFAZ); faz também a
+//     manifestação do destinatário (assinada aqui). Pelo servidor do Adevim a SEFAZ não aceita o certificado (ela pede por
 //     renegociação TLS, que só o Node daqui faz).
 // Sem dependências: só o Node.js 20 ou mais novo. Leia o README.md desta pasta.
 // Uso:  node coletor.mjs [config.json]                 liga (uma volta agora e depois de N em N minutos)
@@ -15,16 +15,16 @@
 //       node coletor.mjs --diagnostico [config.json]   testa o token, o certificado, a conexão com a SEFAZ e uma consulta
 //       node coletor.mjs --certificado --pfx=<arquivo> --senha-stdin [--cnpj=<CNPJ>]   o mesmo, sem perguntas (o
 //                                                      instalador de um duplo clique, instalar.ps1; a senha pela entrada)
-//       node coletor.mjs --empresa [config.json]       a empresa e o CNPJ pelo Jarvis, numa linha JSON (o instalador)
+//       node coletor.mjs --empresa [config.json]       a empresa e o CNPJ pelo Adevim, numa linha JSON (o instalador)
 //       node coletor.mjs --descobrir [config.json]     procura neste computador as pastas com XML da empresa (pelo
 //                                                      CNPJ), numa linha JSON (o instalador mostra e pergunta uma vez)
 // Desde a 2.5.0: "pastas" (lista: entradas numa, saídas noutra…), "pastas_auto" (procura pastas novas da empresa uma vez
 // por dia), o XML que veio da SEFAZ e não estava nas pastas fica gravado em "<primeira pasta>/Baixados da SEFAZ" e os
 // furos de numeração das notas emitidas vão para o log (lib/pastas.mjs). Desde a 2.5.1 o resumo (pastas, furos e o último
-// confronto) vai também para a tela Ligar uma pasta › Coletor Jarvis (ação pasta_resumo).
-// Desde a 2.7.0 há o MODO CONTADOR ("modo": "contador" no config.json, o pacote baixado em Jarvis Reforma › Parâmetros ›
+// confronto) vai também para a tela Ligar uma pasta › Coletor Adevim (ação pasta_resumo).
+// Desde a 2.7.0 há o MODO CONTADOR ("modo": "contador" no config.json, o pacote baixado em Adevim Reforma › Parâmetros ›
 // Certificado do contador): as notas de SAÍDA das empresas de SC pelo download da SEF-SC, com o e-CPF do contador, que o
-// servidor do Jarvis não consegue usar (lib/contador.mjs e lib/modo_contador.mjs; node coletor.mjs --contador dá o contador).
+// servidor do Adevim não consegue usar (lib/contador.mjs e lib/modo_contador.mjs; node coletor.mjs --contador dá o contador).
 // Desde a 2.6.0 o Coletor se atualiza sozinho pelo site de onde o pacote veio (config.json › "site"; lib/atualizar.mjs):
 // confere o SHA-256 de cada arquivo, prova o código novo antes de trocar e desfaz se ele cair logo ao ligar.
 //       node coletor.mjs --versao                      só diz a versão (a prova do código novo antes de trocar)
@@ -51,7 +51,7 @@ const arquivo = path.resolve(args.find((a) => !a.startsWith('--') && /\.json$/i.
 const pastaDoConfig = path.dirname(arquivo);
 let cfg;
 try { cfg = JSON.parse(fs.readFileSync(arquivo, 'utf8')); }
-catch (e) { console.error(`Não consegui ler ${arquivo}: ${e.message}. Copie o config.exemplo.json para config.json (ou baixe o config.json no Jarvis) e preencha.`); process.exit(1); }
+catch (e) { console.error(`Não consegui ler ${arquivo}: ${e.message}. Copie o config.exemplo.json para config.json (ou baixe o config.json no Adevim) e preencha.`); process.exit(1); }
 
 const LOG = path.join(pastaDoConfig, 'coletor.log');
 function log(...m) {
@@ -69,8 +69,8 @@ if (cfg.modo === 'contador') {
   await ligarContador({ cfg, arquivo, pastaDoConfig, args, log });
 }
 
-if (!/^https:\/\//.test(cfg.url || '')) { console.error('config.json: "url" precisa ser o endereço https da função reforma-coletor (aparece no Jarvis ao criar o coletor).'); process.exit(1); }
-if (!/^jvc_[0-9a-f]{64}$/.test(cfg.token || '')) { console.error('config.json: "token" precisa ser o token do coletor (jvc_…), mostrado uma vez no Jarvis ao criar o coletor.'); process.exit(1); }
+if (!/^https:\/\//.test(cfg.url || '')) { console.error('config.json: "url" precisa ser o endereço https da função reforma-coletor (aparece no Adevim ao criar o coletor).'); process.exit(1); }
+if (!/^jvc_[0-9a-f]{64}$/.test(cfg.token || '')) { console.error('config.json: "token" precisa ser o token do coletor (jvc_…), mostrado uma vez no Adevim ao criar o coletor.'); process.exit(1); }
 const computador = String(cfg.computador || os.hostname()).slice(0, 80);
 
 // ── o modo SEFAZ (config.json › "sefaz") ──
@@ -126,7 +126,7 @@ const opcao = (nome) => args.find((a) => a.startsWith(`--${nome}=`))?.slice(nome
 if (args.includes('--certificado')) {
   // Sem perguntas (o instalador de um duplo clique): --pfx=<arquivo> --senha-stdin [--cnpj=<da empresa>].
   const semPerguntas = opcao('pfx') !== null;
-  if (!semPerguntas) console.log('Aponte o certificado A1 (.pfx) da empresa. O caminho e a senha ficam SÓ neste computador, cifrados com a proteção do Windows (DPAPI); nada disso vai para o Jarvis.');
+  if (!semPerguntas) console.log('Aponte o certificado A1 (.pfx) da empresa. O caminho e a senha ficam SÓ neste computador, cifrados com a proteção do Windows (DPAPI); nada disso vai para o Adevim.');
   const caminho = (semPerguntas ? opcao('pfx') : String(await perguntar('Caminho do arquivo .pfx (ex.: C:\\Certificados\\empresa.pfx): '))).trim().replace(/^"|"$/g, '');
   if (!caminho || !fs.existsSync(caminho)) { console.error(`Não achei o arquivo "${caminho}".`); process.exit(1); }
   const senha = semPerguntas ? (args.includes('--senha-stdin') ? await lerEntrada() : '') : await perguntar('Senha do certificado (não aparece na tela): ', { oculto: true });
@@ -151,17 +151,17 @@ if (args.includes('--certificado')) {
 }
 
 if (args.includes('--empresa')) {
-  // Para o instalador: a empresa e o CNPJ pelo Jarvis (o certificado tem de ser do mesmo CNPJ-base), numa linha JSON.
+  // Para o instalador: a empresa e o CNPJ pelo Adevim (o certificado tem de ser do mesmo CNPJ-base), numa linha JSON.
   try {
     const r = await enviar({ acao: 'sefaz_estado' });
-    if (r.status !== 200) { console.error(`O Jarvis respondeu ${r.status}: ${r.corpo?.error || 'erro'}`); process.exit(1); }
+    if (r.status !== 200) { console.error(`O Adevim respondeu ${r.status}: ${r.corpo?.error || 'erro'}`); process.exit(1); }
     console.log(JSON.stringify({ empresa: r.corpo?.empresa || '', cnpj: String(r.corpo?.sefaz?.cnpj || '').replace(/\D/g, '') }));
     process.exit(0);
-  } catch (e) { console.error(`Sem conexão com o Jarvis: ${e.message}`); process.exit(1); }
+  } catch (e) { console.error(`Sem conexão com o Adevim: ${e.message}`); process.exit(1); }
 }
 
 const cnpjEmpresa = String(cfg.empresa?.cnpj || '').replace(/\D/g, '');
-/** O CNPJ da empresa: o do config.json (o pacote baixado traz) ou o que o Jarvis diz. */
+/** O CNPJ da empresa: o do config.json (o pacote baixado traz) ou o que o Adevim diz. */
 async function cnpjDaEmpresa() {
   if (cnpjEmpresa.length === 14) return cnpjEmpresa;
   try { const r = await enviar({ acao: 'sefaz_estado' }); return String(r.corpo?.sefaz?.cnpj || '').replace(/\D/g, ''); } catch { return ''; }
@@ -184,9 +184,9 @@ if (args.includes('--testar')) {
     const r = await enviar({ acao: 'testar' });
     const ps = pastasDoConfig(cfg, pastaDoConfig);
     if (r.status === 200) log(`Tudo certo: coletor "${r.corpo.coletor}" da empresa ${r.corpo.empresa}.${ps.length ? ` Pasta(s): ${ps.map((p) => `${p.caminho}${p.existe ? '' : ' (NÃO EXISTE)'}`).join('; ')}` : ''}${sefazCfg ? ` SEFAZ: ${fs.existsSync(arqSegredo) ? 'certificado apontado' : 'falta apontar o certificado (node coletor.mjs --certificado)'}.` : ''}`);
-    else log(`O Jarvis respondeu ${r.status}: ${r.corpo?.error || 'erro'}`);
+    else log(`O Adevim respondeu ${r.status}: ${r.corpo?.error || 'erro'}`);
     process.exit(r.status === 200 ? 0 : 1);
-  } catch (e) { log(`Sem conexão com o Jarvis: ${e.message}`); process.exit(1); }
+  } catch (e) { log(`Sem conexão com o Adevim: ${e.message}`); process.exit(1); }
 }
 
 if (args.includes('--diagnostico')) {
@@ -195,7 +195,7 @@ if (args.includes('--diagnostico')) {
   const passos = await diagnostico({ enviar, certificado, abrirRede, estado });
   try { gravarEstadoSefaz(estado); } catch { /* ok */ }
   const texto = textoDiagnostico(passos);
-  console.log(`Diagnóstico do Coletor Jarvis ${VERSAO} (${computador}):\n${texto}`);
+  console.log(`Diagnóstico do Coletor Adevim ${VERSAO} (${computador}):\n${texto}`);
   try { fs.appendFileSync(LOG, `${new Date().toISOString()} Diagnóstico:\n${texto}\n`); } catch { /* ok */ }
   process.exit(passos.some((p) => p.ok === false) ? 1 : 0);
 }
@@ -247,7 +247,7 @@ async function procurarPastasNovas() {
 }
 
 /**
- * O confronto (de "confronto_horas" em "confronto_horas", padrão 6; 0 desliga): o que o Jarvis tem (da SEFAZ, do ADN, de
+ * O confronto (de "confronto_horas" em "confronto_horas", padrão 6; 0 desliga): o que o Adevim tem (da SEFAZ, do ADN, de
  * arquivo ou da API) e as pastas não têm vai para a pasta de baixados. "confronto_meses" (padrão 3) é o período.
  */
 const horasConfronto = Number(cfg.confronto_horas ?? 6);
@@ -263,15 +263,15 @@ async function voltaConfronto({ agora = false } = {}) {
   try { gravarEstadoSefaz(depois); } catch (e) { log(`Confronto: não gravei o estado: ${e.message}`); }
   depois.confronto = { em: depois.confronto_em, gravados: r.gravados, faltam: r.faltam, so_resumo: r.soResumo, erro: r.parou || null };
   try { gravarEstadoSefaz(depois); } catch { /* ok */ }
-  if (r.parou) { log(`Confronto com o Jarvis: ${r.parou}`); return; }
+  if (r.parou) { log(`Confronto com o Adevim: ${r.parou}`); return; }
   const partes = [];
-  if (r.gravados) partes.push(`${r.gravados} XML que estavam no Jarvis e faltavam nas pastas foram gravados em ${destino}`);
+  if (r.gravados) partes.push(`${r.gravados} XML que estavam no Adevim e faltavam nas pastas foram gravados em ${destino}`);
   if (r.faltam) partes.push(`ainda faltam ${r.faltam} (vêm na próxima volta)`);
-  if (r.soResumo) partes.push(`${r.soResumo} NF-e de entrada a SEFAZ listou só com o resumo: o XML completo vem depois da ciência da operação (no Jarvis: Notas da SEFAZ, ou a ciência automática em Empresas e certificados › Captura)`);
-  log(`Confronto das pastas com o Jarvis: ${partes.length ? partes.join('; ') : 'nada faltando'}.`);
+  if (r.soResumo) partes.push(`${r.soResumo} NF-e de entrada a SEFAZ listou só com o resumo: o XML completo vem depois da ciência da operação (no Adevim: Notas da SEFAZ, ou a ciência automática em Empresas e certificados › Captura)`);
+  log(`Confronto das pastas com o Adevim: ${partes.length ? partes.join('; ') : 'nada faltando'}.`);
 }
 
-/** Manda o resumo à tela do Jarvis quando mudou ou de hora em hora (o Jarvis antigo, sem a ação, só não mostra). */
+/** Manda o resumo à tela do Adevim quando mudou ou de hora em hora (o Adevim antigo, sem a ação, só não mostra). */
 let resumoEnviado = '', resumoEm = 0;
 async function enviarResumo(furosLista) {
   const est = lerEstadoSefaz();
@@ -359,8 +359,8 @@ function religarAtualizado(r) {
   }
 }
 
-log(`Coletor Jarvis ${VERSAO} ligado (${computador}):${pastas.length ? ` ${pastas.length > 1 ? `pastas ${pastas.join('; ')}` : `pasta ${pastas[0]}`}, de ${minutos} em ${minutos} minuto(s);` : ''}${pastasAuto ? ' procura pastas novas da empresa uma vez por dia;' : ''}${sefazCfg ? ` SEFAZ de ${minutosSefaz} em ${minutosSefaz} minuto(s) (a espera da SEFAZ e a frequência da empresa no Jarvis valem).` : ''}`);
-// o config.json antigo não traz o CNPJ (os furos de numeração precisam dele): pergunta ao Jarvis uma vez
+log(`Coletor Adevim ${VERSAO} ligado (${computador}):${pastas.length ? ` ${pastas.length > 1 ? `pastas ${pastas.join('; ')}` : `pasta ${pastas[0]}`}, de ${minutos} em ${minutos} minuto(s);` : ''}${pastasAuto ? ' procura pastas novas da empresa uma vez por dia;' : ''}${sefazCfg ? ` SEFAZ de ${minutosSefaz} em ${minutosSefaz} minuto(s) (a espera da SEFAZ e a frequência da empresa no Adevim valem).` : ''}`);
+// o config.json antigo não traz o CNPJ (os furos de numeração precisam dele): pergunta ao Adevim uma vez
 if (cnpjConhecido.length !== 14 && (pastas.length || pastasAuto)) cnpjConhecido = await cnpjDaEmpresa();
 if (pastasAuto && !args.includes('--uma-vez')) { try { await procurarPastasNovas(); } catch (e) { log(`Procurar pastas: ${e.message}`); } }
 await voltaPasta();

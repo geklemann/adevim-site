@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// /conferir-nota/: lê um XML no navegador, sem enviar nada, com o mesmo motor do Jarvis Reforma. O motor só é baixado
+// /conferir-nota/: lê um XML no navegador, sem enviar nada, com o mesmo motor do Adevim Reforma. O motor só é baixado
 // quando a pessoa solta o arquivo. As funções puras são testadas em testes/site_conferir.test.mjs.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const LIMITE = 5 * 1024 * 1024;
@@ -23,7 +23,7 @@ export function htmlDoResultado(r, { base = '/', codigos = new Set() } = {}) {
   const lista = (t, ls) => (ls.length ? `<h3>${t}</h3><ul class="cn-achados">${ls.map(cartao).join('')}</ul>` : '');
   return `<div class="cn-placar ${n ? 'erro' : m ? 'alerta' : 'ok'}"><h2>${n ? `${n} ${n === 1 ? 'erro' : 'erros'} nesta nota` : m ? 'Nenhum erro, com pontos a conferir' : 'Nenhum erro encontrado'}</h2><p>${esc([r.tipo, r.numero].filter(Boolean).join(' '))}${r.emitente ? `, de ${esc(r.emitente)}` : ''}${m ? ` · ${m} ${m === 1 ? 'alerta' : 'alertas'}` : ''}</p></div>
     ${lista('Erros', r.erros)}${lista('Alertas', r.alertas)}
-    <div class="cn-cta"><div><b>E as outras notas do mês?</b><p>O Jarvis Reforma busca as notas na SEFAZ, confere todas e avisa o fornecedor do que corrigir.</p></div><a class="btn pri" href="${base}reforma-tributaria/">Conhecer o Jarvis Reforma</a></div>
+    <div class="cn-cta"><div><b>E as outras notas do mês?</b><p>O Adevim Reforma busca as notas na SEFAZ, confere todas e avisa o fornecedor do que corrigir.</p></div><a class="btn pri" href="${base}reforma-tributaria/">Conhecer o Adevim Reforma</a></div>
     <p class="cn-fonte">Conferência automática pelas regras publicadas. Ela orienta e não substitui a análise da contabilidade. Uma nota sem erro aqui ainda pode ser recusada por algo que só a SEFAZ vê, como o cadastro do emitente.</p>`;
 }
 

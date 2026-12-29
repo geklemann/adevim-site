@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › a atualização automática (desde a 2.6.0, pedido do dono em 14/12/2026: "faz a atualização automática
+// Coletor Adevim › a atualização automática (desde a 2.6.0, pedido do dono em 14/12/2026: "faz a atualização automática
 // do Coletor"). O Coletor olha, de tempos em tempos, o manifesto.json do site de onde o pacote veio (config.json › "site",
-// o mesmo /coletor/ que o Jarvis Reforma usa para montar o pacote: ops/coletor-xml/pacote.mjs). Versão mais nova:
+// o mesmo /coletor/ que o Adevim Reforma usa para montar o pacote: ops/coletor-xml/pacote.mjs). Versão mais nova:
 //   1. baixa cada arquivo para .atualizacao/ e confere o tamanho e o SHA-256 do manifesto (lista fechada de nomes: nada de
 //      config.json, segredo, estado, .pfx ou log; nada fora da pasta);
 //   2. roda "node .atualizacao/coletor.mjs --versao": o código novo tem de abrir e dizer a versão do manifesto;
@@ -54,7 +54,7 @@ export function enderecoDoSite(site) {
 
 /** Confere o manifesto (o formato do pacote.mjs). → o manifesto limpo ou um erro. */
 export function validarManifesto(m) {
-  if (!m || m.produto !== 'Coletor Jarvis') throw new Error('o manifesto não é do Coletor Jarvis');
+  if (!m || m.produto !== 'Coletor Jarvis') throw new Error('o manifesto não é do Coletor Adevim');
   if (!/^\d+\.\d+\.\d+$/.test(String(m.versao || ''))) throw new Error('o manifesto não traz a versão');
   const lista = Array.isArray(m.arquivos) ? m.arquivos.filter((a) => !a?.raiz) : [];
   if (!lista.length || lista.length > LIMITES.arquivos) throw new Error('o manifesto não traz a lista dos arquivos');
@@ -95,7 +95,7 @@ const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
  * { aplicada: true, de, versao }. dep: { buscar (fetch), node (o executável), log, agora }.
  */
 export async function atualizarSePreciso({ pasta, site, versaoAtual }, { buscar = globalThis.fetch, node = process.execPath, log = () => {}, agora = () => new Date() } = {}) {
-  const base = enderecoDoSite(site);
+  let base = enderecoDoSite(site);
   if (!base) return { aplicada: false, motivo: 'sem_site' };
   if (ehCopiaDeDesenvolvimento(pasta)) return { aplicada: false, motivo: 'desenvolvimento' };
   const situacao = lerSituacao(pasta);
@@ -105,7 +105,12 @@ export async function atualizarSePreciso({ pasta, site, versaoAtual }, { buscar 
     return r;
   };
   let manifesto;
-  try { manifesto = validarManifesto(await (await pedir(`${base}manifesto.json`)).json()); }
+  // O site muda de jaarvis.com.br para adevim.com.br: quem foi instalado com o endereço antigo tenta o novo primeiro.
+  const novo = base.replace(/^https:\/\/(www\.)?jaarvis\.com\.br\//, 'https://adevim.com.br/');
+  if (novo !== base) {
+    try { manifesto = validarManifesto(await (await pedir(`${novo}manifesto.json`)).json()); base = novo; } catch { /* ainda no endereço de antes */ }
+  }
+  try { manifesto ??= validarManifesto(await (await pedir(`${base}manifesto.json`)).json()); }
   catch (e) { throw new Error(`não consegui ler a versão publicada: ${e.message}`); }
   if (compararVersoes(manifesto.versao, versaoAtual) <= 0) return { aplicada: false, motivo: 'em_dia', publicada: manifesto.versao };
   if ((situacao.recusadas || []).includes(manifesto.versao)) return { aplicada: false, motivo: 'recusada', publicada: manifesto.versao };
@@ -190,7 +195,7 @@ export function desfazerAtualizacao(pasta, { log = () => {}, agora = () => new D
   return true;
 }
 
-/** O que vai para a tela do Jarvis (o resumo): { versao, de, em } da última troca e o último erro, ou null. */
+/** O que vai para a tela do Adevim (o resumo): { versao, de, em } da última troca e o último erro, ou null. */
 export function resumoDaAtualizacao(pasta) {
   const s = lerSituacao(pasta);
   const out = {};

@@ -1,19 +1,19 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › o envio para a função reforma-coletor (a rede entra por parâmetro: o teste troca por uma de mentira).
-// Uma volta: abre o que é novo ou mudou, pergunta ao Jarvis quais hashes ele já tem (não manda de novo), manda o resto em
+// Coletor Adevim › o envio para a função reforma-coletor (a rede entra por parâmetro: o teste troca por uma de mentira).
+// Uma volta: abre o que é novo ou mudou, pergunta ao Adevim quais hashes ele já tem (não manda de novo), manda o resto em
 // lotes (até 50 arquivos e 5 MB) e anota no estado o que foi aceito. Sem rede ou com o servidor ocupado, para e tenta na
 // próxima volta (o que não foi aceito fica "pendente"); com o token revogado, para e avisa. Nada do XML vai para o log.
 import fs from 'node:fs';
 import { varrer, mudancas, assinatura, abrir } from './varredura.mjs';
 import { chaveDoArquivo, notaDoXml, furos } from './pastas.mjs';
 
-export const VERSAO = '2.7.3';
+export const VERSAO = '2.7.4';
 export const LOTE = Object.freeze({ arquivos: 50, bytes: 5 * 1024 * 1024, hashes: 1000 });
 
 /** O que fazer com a resposta: ok, esperar (rede/servidor/limite), dividir (413), parar (token/acesso) ou descartar (400). */
 export function classificar(status, corpo = {}) {
   if (status >= 200 && status < 300) return { acao: 'ok' };
-  if (status === 401) return { acao: 'parar', motivo: 'Token do coletor inválido ou revogado: crie outro no Jarvis (Reforma › Ligar uma pasta) e troque no config.json.' };
+  if (status === 401) return { acao: 'parar', motivo: 'Token do coletor inválido ou revogado: crie outro no Adevim (Reforma › Ligar uma pasta) e troque no config.json.' };
   if (status === 403) return { acao: 'parar', motivo: corpo?.error || 'Sem acesso à empresa.' };
   if (status === 429) return { acao: 'esperar', segundos: Number(corpo?.tentar_em_seg) || 60 };
   if (status === 413) return { acao: 'dividir' };
@@ -84,7 +84,7 @@ export async function umaVolta(cfg, estado, { enviar, ler = (c) => fs.readFileSy
     }
     porArquivo.set(f.caminho, { f, hashes, chaves });
   }
-  // 2) o Jarvis já tem algum? (outro coletor, a reinstalação do programa)
+  // 2) o Adevim já tem algum? (outro coletor, a reinstalação do programa)
   const conhecidos = new Set();
   for (let i = 0; i < itens.length && !r.parou; i += LOTE.hashes) {
     const res = await chamar(enviar, { ...base, acao: 'consultar', hashes: itens.slice(i, i + LOTE.hashes).map((x) => x.hash) });
@@ -98,7 +98,7 @@ export async function umaVolta(cfg, estado, { enviar, ler = (c) => fs.readFileSy
   while (fila.length && !r.parou) {
     const lote = fila.shift();
     const res = await chamar(enviar, { ...base, acao: 'enviar', arquivos: lote });
-    if (res.dividir) { if (lote.length > 1) { const meio = Math.ceil(lote.length / 2); fila.unshift(lote.slice(0, meio), lote.slice(meio)); } else { r.erros++; estado.enviados.add(lote[0].hash); log(`${lote[0].nome}: grande demais para o Jarvis.`); } continue; }
+    if (res.dividir) { if (lote.length > 1) { const meio = Math.ceil(lote.length / 2); fila.unshift(lote.slice(0, meio), lote.slice(meio)); } else { r.erros++; estado.enviados.add(lote[0].hash); log(`${lote[0].nome}: grande demais para o Adevim.`); } continue; }
     if (res.descartar) { for (const x of lote) estado.enviados.add(x.hash); r.erros += lote.length; log(`Lote recusado: ${res.motivo}`); continue; }
     if (res.parou) { r.parou = res.parou; break; }
     for (const x of lote) estado.enviados.add(x.hash);
@@ -133,5 +133,5 @@ export function resumo(r) {
   if (r.parou) return `Parou: ${r.parou.motivo || 'servidor ocupado'}${r.enviados ? ` (${r.enviados} arquivo(s) enviados antes)` : ''}.`;
   const grande = r.total > r.arquivos ? ` A pasta tem ${r.total} arquivos: só os ${r.arquivos} mais recentes entram.` : '';
   if (!r.lidos) return `Nada novo na pasta (${r.arquivos} arquivo(s)).${grande}`;
-  return `${r.lidos} arquivo(s) lido(s), ${r.enviados} XML enviado(s), ${r.conferidas} nota(s) conferida(s)${r.comErro ? `, ${r.comErro} com erro` : ''}${r.ja ? `, ${r.ja} já estavam no Jarvis` : ''}${r.outraEmpresa ? `, ${r.outraEmpresa} de outra empresa` : ''}${r.erros ? `, ${r.erros} com erro de leitura` : ''}.${grande}`;
+  return `${r.lidos} arquivo(s) lido(s), ${r.enviados} XML enviado(s), ${r.conferidas} nota(s) conferida(s)${r.comErro ? `, ${r.comErro} com erro` : ''}${r.ja ? `, ${r.ja} já estavam no Adevim` : ''}${r.outraEmpresa ? `, ${r.outraEmpresa} de outra empresa` : ''}${r.erros ? `, ${r.erros} com erro de leitura` : ''}.${grande}`;
 }

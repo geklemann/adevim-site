@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Adevis Condomínio — taxas, manutenção e assembleia",
-  "short_name": "Adevis Condomínio",
+  "name": "Adevim Condomínio — taxas, manutenção e assembleia",
+  "short_name": "Adevim Condomínio",
   "description": "Quem pagou, o rateio que fecha no centavo, a manutenção que vence e a assembleia com o quórum da lei.",
   "start_url": "./",
   "scope": "./",
@@ -21,25 +21,25 @@
   ],
   "icons": [
     {
-      "src": "../brand/adevis.svg",
+      "src": "../brand/adevim.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-192.png",
+      "src": "../brand/adevim-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512.png",
+      "src": "../brand/adevim-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512-mask.png",
+      "src": "../brand/adevim-512-mask.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -52,7 +52,7 @@
       "url": "./#/condominio/movimentos/predio",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +63,7 @@
       "url": "./#/condominio/movimentos/rateio",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]

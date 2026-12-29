@@ -1,32 +1,32 @@
 ﻿# © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-# Coletor Jarvis › o instalador de UM duplo clique (pedido do dono em 26/11/2026: "na instalação ele já ficar preparado
-# para uso, sem o usuário ter que fazer um monte de passos"). Vem no pacote que o Jarvis Reforma monta no navegador (o
-# config.json com o token e a empresa já dentro) e é chamado pelo "Instalar Coletor Jarvis.cmd". Sem editar nada:
+# Coletor Adevim › o instalador de UM duplo clique (pedido do dono em 26/11/2026: "na instalação ele já ficar preparado
+# para uso, sem o usuário ter que fazer um monte de passos"). Vem no pacote que o Adevim Reforma monta no navegador (o
+# config.json com o token e a empresa já dentro) e é chamado pelo "Instalar Coletor Adevim.cmd". Sem editar nada:
 #   1. copia o Coletor para %LOCALAPPDATA%\ColetorJarvis-<CNPJ> (uma pasta e uma tarefa por empresa: desde 30/11/2026 o
 #      mesmo computador atende várias empresas; a instalação antiga, em %LOCALAPPDATA%\ColetorJarvis com a tarefa
-#      "Coletor Jarvis", continua como está e só é atualizada quando o pacote é da mesma empresa);
+#      "Coletor Adevim", continua como está e só é atualizada quando o pacote é da mesma empresa);
 #   2. usa o Node.js instalado (20 ou mais novo) ou baixa o Node portátil oficial (versão fixa, conferida pelo SHA-256
 #      publicado no SHASUMS256.txt de nodejs.org) para %LOCALAPPDATA%\ColetorJarvis\node — nada é instalado no Windows;
-#   3. confere o token com o Jarvis e pega o CNPJ da empresa;
+#   3. confere o token com o Adevim e pega o CNPJ da empresa;
 #   4. o certificado A1: procura no Windows (Cert:\CurrentUser\My, com a chave privada, na validade) os do mesmo CNPJ-base
 #      da empresa; um só, usa; vários, pergunta qual; exporta para um .pfx local (só este usuário lê) com uma senha
 #      aleatória que o próprio instalador gera e que fica cifrada pela DPAPI do Windows (o mesmo segredo-sefaz.json do
 #      "node coletor.mjs --certificado"). Sem certificado instalado (ou sem poder exportar): a janela para escolher o .pfx
-#      e a senha digitada aqui (Read-Host -AsSecureString). Nada disso vai para o Jarvis;
+#      e a senha digitada aqui (Read-Host -AsSecureString). Nada disso vai para o Adevim;
 #   5. roda o diagnóstico e diz em linguagem simples se está tudo certo;
 #   (desde a 2.7.0, o pacote do MODO CONTADOR — "modo": "contador" no config.json, baixado em Parâmetros › Certificado do
 #   contador — vai para %LOCALAPPDATA%\ColetorJarvis-Contador-<CPF>, escolhe no Windows o e-CPF do contador responsável
-#   (pelo CPF que o Jarvis informa) e cria a tarefa "Coletor Jarvis Contador <CPF>": as notas de saída das empresas de SC
+#   (pelo CPF que o Adevim informa) e cria a tarefa "Coletor Adevim Contador <CPF>": as notas de saída das empresas de SC
 #   pela SEF-SC; sem pastas de XML);
-#   6. cria a tarefa "Coletor Jarvis <CNPJ>" no Agendador (liga quando você entra no Windows, volta se cair e, de hora em
+#   6. cria a tarefa "Coletor Adevim <CNPJ>" no Agendador (liga quando você entra no Windows, volta se cair e, de hora em
 #      hora, religa se tiver parado) e já faz a primeira busca;
-#   7. os atalhos no menu Iniciar: "Coletor Jarvis – <empresa> – ver situação" e "Desinstalar Coletor Jarvis – <empresa>".
+#   7. os atalhos no menu Iniciar: "Coletor Adevim – <empresa> – ver situação" e "Desinstalar Coletor Adevim – <empresa>".
 # O script não tem assinatura digital de código: o Windows pode mostrar o aviso do SmartScreen (README.md).
 # Uso:  powershell -ExecutionPolicy Bypass -File instalar.ps1               instala (o .cmd chama assim)
 #       powershell -ExecutionPolicy Bypass -File instalar.ps1 -Situacao     a situação (tarefa, diagnóstico, log)
 #       powershell -ExecutionPolicy Bypass -File instalar.ps1 -Desinstalar  remove a tarefa, os atalhos, os arquivos e o .pfx local
 #       ... -Simular [-Destino <pasta>] [-CertificadosSimulados <json>] [-Escolha <n>]   teste: não baixa nada, não exporta,
-#           não cria tarefa nem atalho, não fala com o Jarvis (testes/coletor_instalador.test.mjs)
+#           não cria tarefa nem atalho, não fala com o Adevim (testes/coletor_instalador.test.mjs)
 [CmdletBinding()]
 param(
   [switch]$Desinstalar,
@@ -44,7 +44,8 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false } c
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false   # o que o PowerShell manda para o node pela entrada
 $origem = Split-Path -Parent $MyInvocation.MyCommand.Path
 $raizAntiga = Join-Path $env:LOCALAPPDATA 'ColetorJarvis'   # a instalação de antes de 30/11/2026 (uma empresa só)
-$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Coletor Jarvis'
+$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Coletor Adevim'
+$menuAntigo = Join-Path ([Environment]::GetFolderPath('Programs')) 'Coletor Jarvis'   # o nome de antes de 29/12/2026 (a pasta e a tarefa instaladas continuam com ele)
 <# O CNPJ (só os dígitos) do config.json de uma pasta, ou ''. #>
 function Get-CnpjDaPasta([string]$Pasta) {
   $arq = Join-Path $Pasta 'config.json'
@@ -75,7 +76,7 @@ if (-not $Destino) {
   }
 }
 $Destino = [IO.Path]::GetFullPath($Destino)
-<# A tarefa do Agendador desta pasta: a antiga continua "Coletor Jarvis"; as novas, "Coletor Jarvis <CNPJ>". #>
+<# A tarefa do Agendador desta pasta: a antiga continua "Coletor Adevim"; as novas, "Coletor Adevim <CNPJ>". #>
 function Get-NomeTarefa([string]$Pasta) {
   if ([IO.Path]::GetFullPath($Pasta).TrimEnd('\') -ieq [IO.Path]::GetFullPath($raizAntiga).TrimEnd('\')) { return 'Coletor Jarvis' }
   if ((Get-ModoDaPasta $Pasta) -eq 'contador' -or (Split-Path -Leaf $Pasta) -match '^ColetorJarvis-Contador-') {
@@ -367,9 +368,9 @@ function Register-Tarefa {
     (New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(5)) -RepetitionInterval (New-TimeSpan -Hours 1))
   )
   $ajustes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 5) -ExecutionTimeLimit ([TimeSpan]::Zero) -StartWhenAvailable -MultipleInstances IgnoreNew
-  $descricao = if ((Get-ModoDaPasta $Destino) -eq 'contador') { 'Jarvis: o Coletor do contador busca na SEF-SC as notas de saída das empresas de SC (e-CPF do contador, só neste computador).' } else { '' }
+  $descricao = if ((Get-ModoDaPasta $Destino) -eq 'contador') { 'Adevim: o Coletor do contador busca na SEF-SC as notas de saída das empresas de SC (e-CPF do contador, só neste computador).' } else { '' }
   if ($descricao) { Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $gatilhos -Settings $ajustes -Description $descricao -Force | Out-Null; Start-ScheduledTask -TaskName $tarefa; return }
-  Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $gatilhos -Settings $ajustes -Description "Jarvis: busca na SEFAZ as notas da empresa $(Get-CnpjDaPasta $Destino) (e, se ligada, manda os XML novos da pasta) para o Jarvis Reforma." -Force | Out-Null
+  Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $gatilhos -Settings $ajustes -Description "Adevim: busca na SEFAZ as notas da empresa $(Get-CnpjDaPasta $Destino) (e, se ligada, manda os XML novos da pasta) para o Adevim Reforma." -Force | Out-Null
   Start-ScheduledTask -TaskName $tarefa
 }
 <# O nome da empresa no atalho: curto, sem caracteres que o Windows não aceita no nome de arquivo. #>
@@ -378,6 +379,17 @@ function Get-RotuloAtalho([string]$Nome, [string]$Cnpj) {
   if ($n.Length -gt 40) { $n = $n.Substring(0, 40).Trim() }
   if (-not $n) { $n = "CNPJ $Cnpj" }
   return $n
+}
+<# Tira só os atalhos que apontam para esta pasta (as outras empresas do computador continuam), nos dois nomes do menu. #>
+function Remove-Atalhos {
+  $ws = New-Object -ComObject WScript.Shell
+  foreach ($m in @($menu, $menuAntigo)) {
+    if (-not (Test-Path -LiteralPath $m)) { continue }
+    foreach ($a in @(Get-ChildItem -LiteralPath $m -Filter '*.lnk' -ErrorAction SilentlyContinue)) {
+      try { if ("$($ws.CreateShortcut($a.FullName).Arguments)" -like "*$($Destino.TrimEnd('\'))\instalar.ps1*") { Remove-Item -LiteralPath $a.FullName -Force } } catch { }
+    }
+    if (-not @(Get-ChildItem -LiteralPath $m -ErrorAction SilentlyContinue).Count) { Remove-Item -LiteralPath $m -Force -ErrorAction SilentlyContinue }
+  }
 }
 function New-Atalho([string]$Nome, [string]$Argumentos) {
   New-Item -ItemType Directory -Force -Path $menu | Out-Null
@@ -407,11 +419,11 @@ function Select-PastaXml {
 
 # ───────────────────────── os três modos ─────────────────────────
 function Install-Coletor {
-  Escrever 'Coletor Jarvis: instalação' 'Cyan'
+  Escrever 'Coletor Adevim: instalação' 'Cyan'
   $cfgPacote = Join-Path $origem 'config.json'
-  if (-not (Test-Path -LiteralPath $cfgPacote)) { throw 'Falta o config.json do pacote. Baixe o Coletor de novo no Jarvis Reforma (Ligar uma pasta › Coletor Jarvis › Baixar o Coletor Jarvis para Windows).' }
+  if (-not (Test-Path -LiteralPath $cfgPacote)) { throw 'Falta o config.json do pacote. Baixe o Coletor de novo no Adevim Reforma (Ligar uma pasta › Coletor Adevim › Baixar o Coletor Adevim para Windows).' }
   $cfg = Read-Config $cfgPacote
-  if ("$($cfg.token)" -notmatch '^jvc_[0-9a-f]{64}$') { throw 'O config.json deste pacote não tem o token do Coletor. Baixe o pacote de novo no Jarvis Reforma.' }
+  if ("$($cfg.token)" -notmatch '^jvc_[0-9a-f]{64}$') { throw 'O config.json deste pacote não tem o token do Coletor. Baixe o pacote de novo no Adevim Reforma.' }
   $anterior = $null
   if (Test-Path -LiteralPath (Join-Path $Destino 'config.json')) { try { $anterior = Read-Config (Join-Path $Destino 'config.json') } catch { } }
 
@@ -425,12 +437,12 @@ function Install-Coletor {
   if ($script:node) { Escrever "Usando $($script:node)." } else { $script:node = Install-NodePortatil }
   if (-not $script:node -and -not $Simular) { throw 'O Node.js não ficou disponível.' }
 
-  Passo '[3/6] Conferindo o token com o Jarvis'
+  Passo '[3/6] Conferindo o token com o Adevim'
   $empresa = [pscustomobject]@{ nome = "$($cfg.empresa.nome)"; cnpj = ("$($cfg.empresa.cnpj)" -replace '\D', '') }
-  if ($Simular) { Simulado "não falaria com o Jarvis; empresa do pacote: $($empresa.nome) (CNPJ $($empresa.cnpj))" }
+  if ($Simular) { Simulado "não falaria com o Adevim; empresa do pacote: $($empresa.nome) (CNPJ $($empresa.cnpj))" }
   else {
     $r = Invoke-Node @((Join-Path $Destino 'coletor.mjs'), '--empresa', $cfgArq)
-    if ($r.Codigo -ne 0) { throw "O Jarvis não aceitou este pacote: $($r.Linhas -join ' ') Baixe o pacote de novo no Jarvis Reforma (o token pode ter sido revogado) e confira a internet." }
+    if ($r.Codigo -ne 0) { throw "O Adevim não aceitou este pacote: $($r.Linhas -join ' ') Baixe o pacote de novo no Adevim Reforma (o token pode ter sido revogado) e confira a internet." }
     try { $o = ($r.Linhas | Where-Object { $_ -like '{*' } | Select-Object -Last 1) | ConvertFrom-Json; if ($o.cnpj) { $empresa.cnpj = "$($o.cnpj)" }; if ($o.empresa) { $empresa.nome = "$($o.empresa)" } } catch { }
     Escrever "Token aceito: empresa $($empresa.nome) (CNPJ $($empresa.cnpj))." 'Green'
   }
@@ -508,21 +520,22 @@ function Install-Coletor {
   else {
     Register-Tarefa
     $rotulo = Get-RotuloAtalho $empresa.nome $empresa.cnpj
-    New-Atalho "Coletor Jarvis – $rotulo – ver situação" '-Situacao'
-    New-Atalho "Desinstalar Coletor Jarvis – $rotulo" '-Desinstalar'
+    Remove-Atalhos
+    New-Atalho "Coletor Adevim – $rotulo – ver situação" '-Situacao'
+    New-Atalho "Desinstalar Coletor Adevim – $rotulo" '-Desinstalar'
   }
 
   Write-Host ''
-  if ($tudoCerto) { Escrever "Tudo certo: o Coletor já está buscando as notas da $($empresa.nome). Elas aparecem no Jarvis Reforma em Baixar notas da SEFAZ." 'Green' }
-  else { Escrever "O Coletor foi instalado, mas o diagnóstico acusou o problema acima. Corrija e veja de novo em Iniciar › Coletor Jarvis › Coletor Jarvis – ver situação." 'Yellow' }
-  Escrever "Para ver a situação ou desinstalar: menu Iniciar › Coletor Jarvis. O registro fica em $(Join-Path $Destino 'coletor.log')."
+  if ($tudoCerto) { Escrever "Tudo certo: o Coletor já está buscando as notas da $($empresa.nome). Elas aparecem no Adevim Reforma em Baixar notas da SEFAZ." 'Green' }
+  else { Escrever "O Coletor foi instalado, mas o diagnóstico acusou o problema acima. Corrija e veja de novo em Iniciar › Coletor Adevim › Coletor Adevim – ver situação." 'Yellow' }
+  Escrever "Para ver a situação ou desinstalar: menu Iniciar › Coletor Adevim. O registro fica em $(Join-Path $Destino 'coletor.log')."
   if ($Simular) { Simulado 'fim' }
 }
 
 function Install-ColetorContador {
-  Escrever 'Coletor Jarvis do CONTADOR (notas de saída das empresas de SC pela SEF-SC): instalação' 'Cyan'
+  Escrever 'Coletor Adevim do CONTADOR (notas de saída das empresas de SC pela SEF-SC): instalação' 'Cyan'
   $cfg = Read-Config (Join-Path $origem 'config.json')
-  if ("$($cfg.token)" -notmatch '^jvs_[0-9a-f]{64}$') { throw 'O config.json deste pacote não tem o token do Coletor do contador. Baixe o pacote de novo no Jarvis Reforma › Parâmetros › Certificado do contador.' }
+  if ("$($cfg.token)" -notmatch '^jvs_[0-9a-f]{64}$') { throw 'O config.json deste pacote não tem o token do Coletor do contador. Baixe o pacote de novo no Adevim Reforma › Parâmetros › Certificado do contador.' }
   $contador = [pscustomobject]@{ nome = "$($cfg.contador.nome)"; cpf = ("$($cfg.contador.cpf)" -replace '\D', '') }
 
   Passo "[1/5] Copiando o Coletor para $Destino"
@@ -535,18 +548,18 @@ function Install-ColetorContador {
   if ($script:node) { Escrever "Usando $($script:node)." } else { $script:node = Install-NodePortatil }
   if (-not $script:node -and -not $Simular) { throw 'O Node.js não ficou disponível.' }
 
-  Passo '[3/5] Conferindo o token com o Jarvis'
-  if ($Simular) { Simulado "não falaria com o Jarvis; contador do pacote: $($contador.nome)" }
+  Passo '[3/5] Conferindo o token com o Adevim'
+  if ($Simular) { Simulado "não falaria com o Adevim; contador do pacote: $($contador.nome)" }
   else {
     $r = Invoke-Node @((Join-Path $Destino 'coletor.mjs'), '--contador', $cfgArq)
-    if ($r.Codigo -ne 0) { throw "O Jarvis não aceitou este pacote: $($r.Linhas -join ' ') Baixe o pacote de novo no Jarvis Reforma (o token pode ter sido revogado) e confira a internet." }
+    if ($r.Codigo -ne 0) { throw "O Adevim não aceitou este pacote: $($r.Linhas -join ' ') Baixe o pacote de novo no Adevim Reforma (o token pode ter sido revogado) e confira a internet." }
     try {
       $o = ($r.Linhas | Where-Object { $_ -like '{*' } | Select-Object -Last 1) | ConvertFrom-Json
       if ($o.contador.cpf) { $contador.cpf = ("$($o.contador.cpf)" -replace '\D', ''); $contador.nome = "$($o.contador.nome)" }
       Escrever "Token aceito: contador $($contador.nome), $($o.empresas) empresa(s) de SC na conta." 'Green'
     } catch { Escrever 'Token aceito.' 'Green' }
   }
-  if ($contador.cpf.Length -ne 11) { throw 'O Jarvis não informou o CPF do contador responsável: cadastre-o em Parâmetros › Certificado do contador e baixe o pacote de novo.' }
+  if ($contador.cpf.Length -ne 11) { throw 'O Adevim não informou o CPF do contador responsável: cadastre-o em Parâmetros › Certificado do contador e baixe o pacote de novo.' }
   Set-SoEsteUsuario $cfgArq
 
   Passo '[4/5] e-CPF do contador (fica só neste computador)'
@@ -561,18 +574,19 @@ function Install-ColetorContador {
     $tudoCerto = $d.Codigo -eq 0 -and -not $falhas.Count
     if (-not $tudoCerto) { foreach ($l in $falhas) { Escrever ("  " + ($l -replace '^\[FALHA\]\s*', '')) 'Yellow' } }
     Register-Tarefa
-    New-Atalho 'Coletor Jarvis – Contador (SEF-SC) – ver situação' '-Situacao'
-    New-Atalho 'Desinstalar Coletor Jarvis – Contador (SEF-SC)' '-Desinstalar'
+    Remove-Atalhos
+    New-Atalho 'Coletor Adevim – Contador (SEF-SC) – ver situação' '-Situacao'
+    New-Atalho 'Desinstalar Coletor Adevim – Contador (SEF-SC)' '-Desinstalar'
   }
   Write-Host ''
-  if ($tudoCerto) { Escrever 'Tudo certo: o Coletor do contador já está buscando na SEF-SC as notas de saída das empresas de SC. O resultado aparece no Jarvis Reforma em Parâmetros › Certificado do contador.' 'Green' }
-  else { Escrever 'O Coletor do contador foi instalado, mas o diagnóstico acusou o problema acima. Corrija e veja de novo em Iniciar › Coletor Jarvis › Coletor Jarvis – Contador (SEF-SC) – ver situação.' 'Yellow' }
+  if ($tudoCerto) { Escrever 'Tudo certo: o Coletor do contador já está buscando na SEF-SC as notas de saída das empresas de SC. O resultado aparece no Adevim Reforma em Parâmetros › Certificado do contador.' 'Green' }
+  else { Escrever 'O Coletor do contador foi instalado, mas o diagnóstico acusou o problema acima. Corrija e veja de novo em Iniciar › Coletor Adevim › Coletor Adevim – Contador (SEF-SC) – ver situação.' 'Yellow' }
   Escrever "O registro fica em $(Join-Path $Destino 'coletor.log')."
   if ($Simular) { Simulado 'fim' }
 }
 
 function Show-Situacao {
-  Escrever 'Coletor Jarvis: situação' 'Cyan'
+  Escrever 'Coletor Adevim: situação' 'Cyan'
   $todas = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -like 'Coletor Jarvis*' })
   if ($todas.Count -gt 1) { Escrever "Neste computador: $(($todas | ForEach-Object { "$($_.TaskName) ($($_.State))" }) -join '; ')." }
   $t = Get-ScheduledTask -TaskName $tarefa -ErrorAction SilentlyContinue
@@ -594,23 +608,18 @@ function Show-Situacao {
 }
 
 function Remove-Coletor {
-  Escrever 'Coletor Jarvis: desinstalar' 'Cyan'
+  Escrever 'Coletor Adevim: desinstalar' 'Cyan'
   if (-not (Test-Path -LiteralPath (Join-Path $Destino 'coletor.mjs'))) { throw "Não achei o Coletor em $Destino." }
   if (-not $Simular) {
     $q = Read-Host 'Isto remove a tarefa, os atalhos, os arquivos do Coletor e a cópia do certificado deste computador. Digite S para continuar'
     if ("$q".Trim() -notmatch '^[sS]') { Escrever 'Nada foi removido.'; return }
     Stop-Coletor
     Unregister-ScheduledTask -TaskName $tarefa -Confirm:$false -ErrorAction SilentlyContinue
-    # só os atalhos que apontam para esta pasta (as outras empresas do computador continuam)
-    $ws = New-Object -ComObject WScript.Shell
-    foreach ($a in @(Get-ChildItem -LiteralPath $menu -Filter '*.lnk' -ErrorAction SilentlyContinue)) {
-      try { if ("$($ws.CreateShortcut($a.FullName).Arguments)" -like "*$($Destino.TrimEnd('\'))\instalar.ps1*") { Remove-Item -LiteralPath $a.FullName -Force } } catch { }
-    }
-    if (-not @(Get-ChildItem -LiteralPath $menu -ErrorAction SilentlyContinue).Count) { Remove-Item -LiteralPath $menu -Force -ErrorAction SilentlyContinue }
+    Remove-Atalhos
   } else { Simulado "removeria a tarefa '$tarefa' e os atalhos" }
   Set-Location -LiteralPath $env:TEMP
   Remove-Item -LiteralPath $Destino -Recurse -Force
-  Escrever 'Coletor Jarvis removido deste computador (o certificado instalado no Windows continua como estava). No Jarvis, revogue o coletor em Ligar uma pasta › Coletor Jarvis.' 'Green'
+  Escrever 'Coletor Adevim removido deste computador (o certificado instalado no Windows continua como estava). No Adevim, revogue o coletor em Ligar uma pasta › Coletor Adevim.' 'Green'
 }
 
 try {

@@ -1,8 +1,8 @@
 {
   "name": "jarvis-coletor-xml",
-  "version": "2.7.3",
+  "version": "2.7.4",
   "private": true,
-  "description": "Coletor Jarvis: vigia a pasta dos XML da empresa e manda os novos para a conferência do Jarvis Reforma, e busca na SEFAZ as notas destinadas à empresa com o certificado A1 que fica só neste computador (função reforma-coletor). Sem dependências. © 2026 GK Soluções Empresariais LTDA — veja LICENSE e AUTORIA.md na raiz do Jarvis.",
+  "description": "Coletor Adevim: vigia a pasta dos XML da empresa e manda os novos para a conferência do Adevim Reforma, e busca na SEFAZ as notas destinadas à empresa com o certificado A1 que fica só neste computador (função reforma-coletor). Sem dependências. © 2026 GK Soluções Empresariais LTDA — veja LICENSE e AUTORIA.md na raiz do Adevim.",
   "type": "module",
   "license": "UNLICENSED",
   "engines": { "node": ">=20" },

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Agente local de periféricos do caixa do Jarvis Simples (PDV). Roda no computador do caixa (Node 18+, sem dependências)
+// Agente local de periféricos do caixa do Adevim Simples (PDV). Roda no computador do caixa (Node 18+, sem dependências)
 // e atende só em 127.0.0.1: o navegador do caixa manda os comandos e o agente fala com o que o navegador não alcança.
 //   • POST /imprimir   { dados: base64 }   → manda os bytes ESC/POS para a impressora (USB, rede 9100 ou compartilhada);
 //   • POST /gaveta                          → pulso de abrir a gaveta (pelo conector da impressora);
@@ -11,7 +11,7 @@
 //   • POST /pinpad                          → preparado: o PinPad é do serviço do provedor de TEF (SiTef, PayGo…);
 //   • GET  /estado                          → versão, o que está configurado e o último erro.
 // Segurança: só 127.0.0.1, token de pareamento (cabeçalho x-jarvis-token; gerado na primeira vez e mostrado no
-// terminal), origens permitidas (CORS + Private Network Access) e nada de segredo no Jarvis: o token fica só no
+// terminal), origens permitidas (CORS + Private Network Access) e nada de segredo no Adevim: o token fica só no
 // navegador do caixa e a chave do certificado só neste computador.
 //
 // Uso: node jarvis-pdv-agente.mjs [--config caminho.json]
@@ -177,5 +177,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   cfg = configPadrao(cfg);
   if (!fs.existsSync(arq)) fs.writeFileSync(arq, JSON.stringify(cfg, null, 2));
   iniciar(cfg);
-  console.log(`Agente do caixa Jarvis ${VERSAO} em http://127.0.0.1:${cfg.porta}\nToken de pareamento: ${cfg.token}\nConfiguração: ${arq}`);
+  console.log(`Agente do caixa Adevim ${VERSAO} em http://127.0.0.1:${cfg.porta}\nToken de pareamento: ${cfg.token}\nConfiguração: ${arq}`);
 }

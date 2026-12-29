@@ -1,7 +1,7 @@
 # Esquemas XML (XSD) da NF-e e da NFC-e — camada "Leiaute"
 
 Pasta **vazia de propósito** (02/11/2026): os XSD do pacote de liberação da NT 2025.002-RTC (PL_010*) ainda não estão no
-Jarvis. A rede deste ambiente não abre o Portal da NF-e, e esquema de pacote de terceiros não entra sem conferência.
+Adevim. A rede deste ambiente não abre o Portal da NF-e, e esquema de pacote de terceiros não entra sem conferência.
 
 Quando baixar do Portal da NF-e (Documentos › Esquemas XML):
 

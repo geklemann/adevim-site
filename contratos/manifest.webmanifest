@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Adevis Contratos — carteira, modelos e reajuste",
-  "short_name": "Adevis Contratos",
+  "name": "Adevim Contratos — carteira, modelos e reajuste",
+  "short_name": "Adevim Contratos",
   "description": "O contrato pelo modelo, a assinatura eletrônica, o prazo para avisar e o reajuste pelo IPCA com a conta aberta.",
   "start_url": "./",
   "scope": "./",
@@ -21,25 +21,25 @@
   ],
   "icons": [
     {
-      "src": "../brand/adevis.svg",
+      "src": "../brand/adevim.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-192.png",
+      "src": "../brand/adevim-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512.png",
+      "src": "../brand/adevim-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512-mask.png",
+      "src": "../brand/adevim-512-mask.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -52,7 +52,7 @@
       "url": "./#/acordos/movimentos/carteira",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +63,7 @@
       "url": "./#/acordos/movimentos/novo",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]

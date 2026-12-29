@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis 2.5.0 › várias pastas e o Coletor mais automático (pedido do dono em 14/12/2026: "buscar as entradas de
+// Coletor Adevim 2.5.0 › várias pastas e o Coletor mais automático (pedido do dono em 14/12/2026: "buscar as entradas de
 // uma pasta e as saídas de outra, e as de serviço continuar do portal" e "se não tiver na pasta, confrontar com a SEFAZ e
 // baixar"). Sem rede (testes/coletor_pastas.test.mjs):
 //   • pastasDoConfig: "pastas" (lista) e o "pasta" antigo, sem repetir e sem a subpasta de outra pasta da lista;
@@ -222,7 +222,7 @@ export function juntar(achadas, travas = []) {
   return l.sort((a, b) => b.recente - a.recente || b.xml - a.xml);
 }
 
-// ───────────────────────── o confronto das pastas com o Jarvis ─────────────────────────
+// ───────────────────────── o confronto das pastas com o Adevim ─────────────────────────
 /** O primeiro dia do mês, n meses atrás (o mês de hoje conta como 1): 'AAAA-MM-DD'. */
 export function desdeMeses(meses = 3, agora = new Date()) {
   const d = new Date(Date.UTC(agora.getFullYear(), agora.getMonth() - Math.max(1, meses) + 1, 1));
@@ -230,8 +230,8 @@ export function desdeMeses(meses = 3, agora = new Date()) {
 }
 
 /**
- * O confronto (Coletor 2.5.0): manda ao Jarvis as chaves das notas que estão nas pastas (as de 44 dígitos do período, pelo
- * AAMM da chave, e as da NFS-e) e grava na pasta de baixados o XML que o Jarvis tem e elas não (veio da SEFAZ, do ADN, de
+ * O confronto (Coletor 2.5.0): manda ao Adevim as chaves das notas que estão nas pastas (as de 44 dígitos do período, pelo
+ * AAMM da chave, e as da NFS-e) e grava na pasta de baixados o XML que o Adevim tem e elas não (veio da SEFAZ, do ADN, de
  * um arquivo ou da API). Pede de novo enquanto faltar (no máximo `voltas` vezes). dep: { enviar(corpo) → { status, corpo },
  * log }. → { gravados, faltam, soResumo, parou, hashes: [hash dos gravados] }.
  */
@@ -242,8 +242,8 @@ export async function confrontar({ chavesNaPasta, destino, meses = 3, voltas = 5
   for (let i = 0; i < voltas; i++) {
     const chaves = [...chavesNaPasta].filter((c) => c.length === 50 || (c.length === 44 && c.slice(2, 6) >= aamm));
     let res;
-    try { res = await dep.enviar({ acao: 'pasta_confronto', chaves, desde }); } catch (e) { r.parou = `Sem rede com o Jarvis: ${e?.message || e}`; break; }
-    if (res.status !== 200) { r.parou = res.corpo?.error || `O Jarvis respondeu ${res.status}`; break; }
+    try { res = await dep.enviar({ acao: 'pasta_confronto', chaves, desde }); } catch (e) { r.parou = `Sem rede com o Adevim: ${e?.message || e}`; break; }
+    if (res.status !== 200) { r.parou = res.corpo?.error || `O Adevim respondeu ${res.status}`; break; }
     const c = res.corpo?.confronto || {};
     r.soResumo = Number(c.so_resumo) || 0;
     const lista = Array.isArray(c.xml) ? c.xml : [];
@@ -259,7 +259,7 @@ export async function confrontar({ chavesNaPasta, destino, meses = 3, voltas = 5
 }
 
 /**
- * O resumo para a tela do Jarvis (Coletor 2.5.1, ação pasta_resumo): as pastas, quantas notas há nelas, os furos e o
+ * O resumo para a tela do Adevim (Coletor 2.5.1, ação pasta_resumo): as pastas, quantas notas há nelas, os furos e o
  * último confronto. Sem o XML e sem as chaves. pastas: [{ caminho, existe }]; confronto: { em, gravados, faltam,
  * so_resumo, erro } ou null.
  */

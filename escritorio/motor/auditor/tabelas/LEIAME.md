@@ -1,4 +1,4 @@
-# Tabelas oficiais do Jarvis Reforma (antigo Jarvis Auditor)
+# Tabelas oficiais do Adevim Reforma (antigo Adevim Auditor)
 
 Vieram das tabelas do CRIVO (`src/ConferenciaFiscal.Motor/Tabelas/`, repositório `conferencia-fiscal`, catálogo
 `2026.10.30-12`), reduzidas por `node ops/auditor/gerar-tabelas.mjs <pasta Tabelas do CRIVO>`. Não edite à mão: troque o
@@ -53,4 +53,4 @@ Ele baixa a planilha numa pasta nova, espalha as células mescladas, grava o JSO
 cClassTrib novos e removidos; `--seco` só mostra). Depois: `node ops/auditor/copiar-motor-servidor.mjs && TZ=America/Sao_Paulo
 npm test`, a versão em `../versoes.js › DOCUMENTOS_EM_USO` (nfse-anexo-viii e nfse-anexo-vii) e, se os achados mudarem, a
 versão do catálogo (`VERSAO_CATALOGO`). A versão nova também aparece nas Novidades da Reforma (fonte nfse-rtc, "versão nova
-para o Jarvis").
+para o Adevim").

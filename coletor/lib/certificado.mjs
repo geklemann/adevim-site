@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › o certificado A1 (.pfx) da empresa, aberto AQUI, no computador da empresa (o certificado nunca vai para
-// o Jarvis por este caminho). Sem dependências (node:crypto e node:tls):
+// Coletor Adevim › o certificado A1 (.pfx) da empresa, aberto AQUI, no computador da empresa (o certificado nunca vai para
+// o Adevim por este caminho). Sem dependências (node:crypto e node:tls):
 //   • o TLS usa o próprio .pfx (https.request com pfx e passphrase; o OpenSSL do Node faz a renegociação que a SEFAZ pede);
 //   • o certificado (para a assinatura e para conferir validade e CNPJ) sai do contexto TLS (getCertificate), sem decifrar;
 //   • a chave privada (só para assinar a manifestação) sai do PKCS#12: um leitor DER/BER pequeno acha o

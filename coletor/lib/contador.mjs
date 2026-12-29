@@ -1,23 +1,23 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › o MODO CONTADOR (desde a 2.7.0, 16/12/2026): as notas de SAÍDA das empresas de Santa Catarina pelo serviço
-// de download da SEF-SC, com o e-CPF do contador, que fica SÓ neste computador. O servidor do Jarvis não consegue (a SEF-SC
+// Coletor Adevim › o MODO CONTADOR (desde a 2.7.0, 16/12/2026): as notas de SAÍDA das empresas de Santa Catarina pelo serviço
+// de download da SEF-SC, com o e-CPF do contador, que fica SÓ neste computador. O servidor do Adevim não consegue (a SEF-SC
 // pede o certificado no meio da conexão, por renegociação TLS, e deu "connection reset"); o Node daqui renegocia.
-// O config.json do pacote baixado em Jarvis Reforma › Parâmetros › Certificado do contador traz "modo": "contador", o
+// O config.json do pacote baixado em Adevim Reforma › Parâmetros › Certificado do contador traz "modo": "contador", o
 // endereço da função reforma-sefsc e o token do Coletor do contador (jvs_…). A volta, de 5 em 5 minutos:
-//   1. pede ao Jarvis as empresas de SC da conta cuja espera venceu (coletor_fila; o Jarvis as reserva por 20 minutos);
+//   1. pede ao Adevim as empresas de SC da conta cuja espera venceu (coletor_fila; o Adevim as reserva por 20 minutos);
 //   2. consulta a SEF-SC empresa a empresa (lib/sefaz_sc.mjs, a cópia do motor do servidor: o laço que nunca repete o mesmo
-//      NSU), mandando cada lote ao Jarvis (coletor_notas), que confere com o motor do Jarvis Reforma e grava;
+//      NSU), mandando cada lote ao Adevim (coletor_notas), que confere com o motor do Adevim Reforma e grava;
 //   3. manda o resultado de cada empresa (coletor_registrar: o NSU e a espera que a SEF-SC pediu — 12 horas depois de
-//      receber tudo; o Jarvis grava no mínimo a espera da regra, mesmo que o Coletor erre).
+//      receber tudo; o Adevim grava no mínimo a espera da regra, mesmo que o Coletor erre).
 // Para numa volta depois de 3 respostas 8002 (o contador sem vínculo; a partir de 10/02/2027, 10 em uma hora bloqueiam) ou
 // de 2 falhas de conexão seguidas. Nada do XML vai para o log; a senha do certificado nunca sai deste computador.
-// A rede e o Jarvis entram por parâmetro (testes/coletor_contador.test.mjs, com a SEF-SC e o Jarvis de mentira).
+// A rede e o Adevim entram por parâmetro (testes/coletor_contador.test.mjs, com a SEF-SC e o Adevim de mentira).
 import * as SC from './sefaz_sc.mjs';
 
 export const TOKEN = /^jvs_[0-9a-f]{64}$/;
-export const PADROES = Object.freeze({ intervaloMin: 5, lotesPorEmpresa: SC.LOTES_POR_EMPRESA, docsPorEnvio: 20, bytesPorEnvio: 4 * 1024 * 1024, limite8002: 3, conexaoSeguidas: 2, verAplic: 'Coletor Jarvis' });
+export const PADROES = Object.freeze({ intervaloMin: 5, lotesPorEmpresa: SC.LOTES_POR_EMPRESA, docsPorEnvio: 20, bytesPorEnvio: 4 * 1024 * 1024, limite8002: 3, conexaoSeguidas: 2, verAplic: 'Coletor Adevim' });
 
-/** Erro do Jarvis (não da SEF-SC): o lote não foi gravado, então o NSU não anda. */
+/** Erro do Adevim (não da SEF-SC): o lote não foi gravado, então o NSU não anda. */
 export class ErroJarvis extends Error {
   constructor(mensagem, status = 0) { super(mensagem); this.status = status; }
 }
@@ -32,12 +32,12 @@ export function explicarFalhaSefsc(e) {
   if (/ECONNRESET|socket hang up/i.test(m + c)) return `A SEF-SC fechou a conexão (${m}). Confira se o certificado é o e-CPF A1 do contador, na validade, e se este computador tem a data e a hora certas.`;
   if (/ENOTFOUND|EAI_AGAIN/i.test(m + c)) return `Sem internet ou sem DNS neste computador (${m}).`;
   if (/ETIMEDOUT|sem resposta|timeout/i.test(m + c)) return `A SEF-SC não respondeu a tempo (${m}). Tente de novo mais tarde.`;
-  if (/UNABLE_TO_GET_ISSUER|SELF_SIGNED|CERT_UNTRUSTED|unable to verify/i.test(m + c)) return `Este computador não reconheceu o certificado do servidor da SEF-SC (${m}). Atualize o Windows; se continuar, avise a equipe Jarvis.`;
+  if (/UNABLE_TO_GET_ISSUER|SELF_SIGNED|CERT_UNTRUSTED|unable to verify/i.test(m + c)) return `Este computador não reconheceu o certificado do servidor da SEF-SC (${m}). Atualize o Windows; se continuar, avise a equipe Adevim.`;
   if (/handshake|alert|bad certificate|certificate required/i.test(m)) return `A SEF-SC não aceitou o certificado no TLS (${m}). Confira se é o e-CPF A1 do contador (ICP-Brasil), na validade.`;
   return m;
 }
 
-/** Parte os documentos em envios ao Jarvis (até `docs` por envio e `bytes` de XML). */
+/** Parte os documentos em envios ao Adevim (até `docs` por envio e `bytes` de XML). */
 export function partir(docs, { docs: max = PADROES.docsPorEnvio, bytes = PADROES.bytesPorEnvio } = {}) {
   const partes = [];
   let atual = [], tam = 0;
@@ -61,16 +61,16 @@ export function pedirPor(rede) {
   };
 }
 
-/** Uma chamada ao Jarvis que precisa dar certo: senão ErroJarvis com a mensagem dele. */
+/** Uma chamada ao Adevim que precisa dar certo: senão ErroJarvis com a mensagem dele. */
 async function jarvis(enviar, corpo) {
   let r;
-  try { r = await enviar(corpo); } catch (e) { throw new ErroJarvis(`Sem conexão com o Jarvis: ${e?.message || e}`); }
-  if (r.status !== 200) throw new ErroJarvis(`O Jarvis respondeu ${r.status}: ${r.corpo?.error || r.corpo?.message || 'erro'}`, r.status);
+  try { r = await enviar(corpo); } catch (e) { throw new ErroJarvis(`Sem conexão com o Adevim: ${e?.message || e}`); }
+  if (r.status !== 200) throw new ErroJarvis(`O Adevim respondeu ${r.status}: ${r.corpo?.error || r.corpo?.message || 'erro'}`, r.status);
   return r.corpo || {};
 }
 
 /**
- * Uma empresa: o laço da SEF-SC (SC.buscarEmpresa), cada lote ao Jarvis, e o resultado registrado. Se o Jarvis recusar um
+ * Uma empresa: o laço da SEF-SC (SC.buscarEmpresa), cada lote ao Adevim, e o resultado registrado. Se o Adevim recusar um
  * lote, o NSU registrado é o do último lote gravado (o resto vem de novo na próxima volta).
  * → { empresa_id, razao, situacao, cstat, texto, conferidas, canceladas, notas, eventos, lotes, ult_nsu }
  */
@@ -109,7 +109,7 @@ export async function umaVoltaContador(dep, op = {}) {
   const falha = async (texto) => { try { await dep.enviar({ acao: 'coletor_falha', texto: String(texto).slice(0, 600) }); } catch { /* sem rede: fica no log */ } return { resumo: `SEF-SC: ${texto}`, empresas: [], parou: { acao: 'esperar', texto } }; };
   let cert;
   try { cert = dep.certificado(); } catch (e) { return falha(`O certificado do contador não abriu: ${e?.message || e}`); }
-  if (cert.validade && cert.validade.getTime() < agora().getTime()) return falha(`O certificado de ${cert.titular} venceu em ${cert.validade.toLocaleDateString('pt-BR')}: aponte o novo (Iniciar › Coletor Jarvis, ou reinstale o pacote).`);
+  if (cert.validade && cert.validade.getTime() < agora().getTime()) return falha(`O certificado de ${cert.titular} venceu em ${cert.validade.toLocaleDateString('pt-BR')}: aponte o novo (Iniciar › Coletor Adevim, ou reinstale o pacote).`);
   let fila;
   try { fila = await jarvis(dep.enviar, { acao: 'coletor_fila' }); } catch (e) {
     const parar = e.status === 401 || e.status === 403;
@@ -130,7 +130,7 @@ export async function umaVoltaContador(dep, op = {}) {
       if (conexao >= (op.conexaoSeguidas ?? PADROES.conexaoSeguidas)) { log('SEF-SC: a conexão falhou seguidas vezes: as outras empresas ficam para a próxima volta.'); break; }
       let r;
       try { r = await buscarEmpresa(emp, { enviar: dep.enviar, pedir }, op); } catch (e) {
-        // o registro no Jarvis falhou: para a volta (as empresas reservadas voltam em 20 minutos)
+        // o registro no Adevim falhou: para a volta (as empresas reservadas voltam em 20 minutos)
         parou = { acao: e.status === 401 || e.status === 403 ? 'parar' : 'esperar', texto: e.message };
         log(`SEF-SC: ${emp.razao || emp.cnpj}: ${e.message}`);
         break;
@@ -147,5 +147,5 @@ export async function umaVoltaContador(dep, op = {}) {
   return { resumo: `SEF-SC: ${saida.length} empresa(s) consultada(s), ${notas} nota(s) de saída conferida(s).`, empresas: saida, parou };
 }
 
-/** O certificado que vai para o Jarvis (coletor_estado): só o que a tela mostra; o Jarvis mascara o CPF antes de guardar. */
+/** O certificado que vai para o Adevim (coletor_estado): só o que a tela mostra; o Adevim mascara o CPF antes de guardar. */
 export const resumoCertificado = (c) => (c ? { titular: String(c.titular || '').slice(0, 200), documento: String(c.documento || ''), validade: c.validade instanceof Date ? c.validade.toISOString() : null } : null);

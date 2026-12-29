@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Adevis Operações — processos, produção, qualidade e manutenção",
-  "short_name": "Adevis Operações",
+  "name": "Adevim Operações — processos, produção, qualidade e manutenção",
+  "short_name": "Adevim Operações",
   "description": "A máquina que parou, a rotina do dia, a qualidade e a manutenção na mesma tela, com cada área sabendo a sua parte.",
   "start_url": "./",
   "scope": "./",
@@ -21,25 +21,25 @@
   ],
   "icons": [
     {
-      "src": "../brand/adevis.svg",
+      "src": "../brand/adevim.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-192.png",
+      "src": "../brand/adevim-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512.png",
+      "src": "../brand/adevim-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "../brand/adevis-512-mask.png",
+      "src": "../brand/adevim-512-mask.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -52,7 +52,7 @@
       "url": "./#/operacoes/movimentos/ocorrencias/nova",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]
@@ -63,7 +63,7 @@
       "url": "./#/operacoes/movimentos/rotinas",
       "icons": [
         {
-          "src": "../brand/adevis-192.png",
+          "src": "../brand/adevim-192.png",
           "sizes": "192x192"
         }
       ]

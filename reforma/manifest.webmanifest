@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Jarvis Reforma — conferência fiscal das notas",
-  "short_name": "Jarvis Reforma",
-  "description": "A conferência fiscal de cada NF-e, NFC-e, CT-e e NFS-e pelas regras do Jarvis Reforma e da NT 2025.002-RTC, com o fundamento e a Reforma Tributária, no celular e no computador.",
+  "name": "Adevim Reforma — conferência fiscal das notas",
+  "short_name": "Adevim Reforma",
+  "description": "A conferência fiscal de cada NF-e, NFC-e, CT-e e NFS-e pelas regras do Adevim Reforma e da NT 2025.002-RTC, com o fundamento e a Reforma Tributária, no celular e no computador.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,14 +14,14 @@
   "dir": "ltr",
   "categories": ["business", "finance", "productivity"],
   "icons": [
-    { "src": "../brand/jarvis.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "../brand/jarvis-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "../brand/jarvis-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "../brand/jarvis-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "../brand/adevim.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "../brand/adevim-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../brand/adevim-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../brand/adevim-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Analisar documentos", "short_name": "Documentos", "url": "./#/auditor/movimentos/notas", "icons": [{ "src": "../brand/jarvis-192.png", "sizes": "192x192" }] },
-    { "name": "Erros e alertas das notas", "short_name": "Erros", "url": "./#/auditor/movimentos/apontamentos", "icons": [{ "src": "../brand/jarvis-192.png", "sizes": "192x192" }] },
-    { "name": "Conferir um XML", "short_name": "Conferir XML", "url": "./#/auditor/utilitarios/conferir-xml", "icons": [{ "src": "../brand/jarvis-192.png", "sizes": "192x192" }] }
+    { "name": "Analisar documentos", "short_name": "Documentos", "url": "./#/auditor/movimentos/notas", "icons": [{ "src": "../brand/adevim-192.png", "sizes": "192x192" }] },
+    { "name": "Erros e alertas das notas", "short_name": "Erros", "url": "./#/auditor/movimentos/apontamentos", "icons": [{ "src": "../brand/adevim-192.png", "sizes": "192x192" }] },
+    { "name": "Conferir um XML", "short_name": "Conferir XML", "url": "./#/auditor/utilitarios/conferir-xml", "icons": [{ "src": "../brand/adevim-192.png", "sizes": "192x192" }] }
   ]
 }

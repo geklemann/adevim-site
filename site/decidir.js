@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// As páginas de decisão do site (leva 7 da evolução, 27/12/2026): /descobrir/ (o Jarvis certo, o plano que cabe e quanto
+// As páginas de decisão do site (leva 7 da evolução, 27/12/2026): /descobrir/ (o Adevim certo, o plano que cabe e quanto
 // precisa render), /disponibilidade/, /novidades/ e o /ecossistema/. As contas são funções puras, testadas em
 // testes/site_decidir.test.mjs; os preços e os limites vêm do gerador (site/ferramentas.mjs), nunca escritos aqui.
 
@@ -83,7 +83,7 @@ export function recomendar(r, c) {
 export const total = (lista) => ({ m: Math.round(lista.reduce((s, x) => s + (x.m || 0), 0) * 100) / 100, sob: lista.some((x) => x.m === null) });
 
 /**
- * Quanto precisa render: `horasPagam` é quantas horas por mês o Jarvis precisa poupar para se pagar (preço ÷ valor da
+ * Quanto precisa render: `horasPagam` é quantas horas por mês o Adevim precisa poupar para se pagar (preço ÷ valor da
  * hora). A economia usa só o que a pessoa informou: horas do trabalho × a parte que ela espera poupar × o valor da hora.
  */
 export function retorno({ custo, horas, valorHora, parte }) {
@@ -122,9 +122,9 @@ if (typeof document !== 'undefined') {
       const tam = $$('.dc-num', f)[0]; tam.hidden = !$('label:not([hidden])', tam);
       $('[data-parte]', f).textContent = `${r.parte}%`;
       const abertos = new Set($$('details[open]', alvo).map((d) => d.closest('[data-item]').dataset.item));
-      alvo.innerHTML = !l.length ? '<p>Marque o que você quer resolver.</p>' : `<div class="dc-total"><small>O seu Jarvis</small><b>${brl(t.m)}</b><span>por mês${t.sob ? ', mais o que fica sob medida' : ''} · ${brl(t.m * 10)} no anual</span></div>
+      alvo.innerHTML = !l.length ? '<p>Marque o que você quer resolver.</p>' : `<div class="dc-total"><small>O seu Adevim</small><b>${brl(t.m)}</b><span>por mês${t.sob ? ', mais o que fica sob medida' : ''} · ${brl(t.m * 10)} no anual</span></div>
 ${l.map((x) => `<article data-item="${x.id}"><header><h3><a href="${B}${cat[x.id].pagina}/">${esc(x.nome)}</a></h3><b>${x.m === null ? 'Sob medida' : brl(x.m)}</b></header><p><strong>${esc(x.plano)}</strong> · ${esc(x.porque)}</p>${vizinhos(x)}</article>`).join('')}
-${g ? `<section class="dc-ret"><h3>Quanto precisa render</h3><p class="dc-pag">O Jarvis se paga se poupar <b>${num(g.horasPagam)} horas</b> por mês da equipe.</p>
+${g ? `<section class="dc-ret"><h3>Quanto precisa render</h3><p class="dc-pag">O Adevim se paga se poupar <b>${num(g.horasPagam)} horas</b> por mês da equipe.</p>
 <p>Pelos seus números: ${num(Number(r.horas) || 0)} h × ${r.parte}% × ${brl(Number(r.valorHora))} = ${brl(Math.round(g.economia * 100) / 100)} em tempo, ${g.saldo >= 0 ? `<b>${brl(Math.round(g.saldo * 100) / 100)} acima</b> do preço` : `<b>${brl(Math.round(-g.saldo * 100) / 100)} abaixo</b> do preço`}.</p>
 <small>${g.saldo < 0 && g.parteMinima !== null && g.parteMinima <= 1 ? `Para empatar, seria preciso poupar ${num(Math.ceil(g.parteMinima * 100))}% desse tempo. ` : ''}Os números são os que você digitou. Não entram multas evitadas nem ganho de venda.</small></section>` : ''}
 <a class="btn pri" href="${B}contato/?assunto=demonstracao&amp;interesse=${encodeURIComponent(l.map((x) => `${x.nome} ${x.plano}`).join(', ').slice(0, 300))}">Ver com a equipe</a>`;

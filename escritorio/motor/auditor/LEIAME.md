@@ -1,10 +1,10 @@
-# Jarvis Auditor — o motor
+# Adevim Auditor — o motor
 
 Um auditor só, com duas visões. A entrada é `index.js`.
 
 | Visão | Arquivo | O que confere | Achado |
 |---|---|---|---|
-| Por documento | `motor.js` + `regras/` | As 177 regras do CRIVO convertidas do C# (`testes/aud_*.test.mjs`, iguais ao gabarito) e as do Jarvis Reforma, sobre o XML de cada NF-e, CT-e, NFS-e, NF3e e NFCom, os eventos da Reforma e o cruzamento entre notas guardadas (CRZ-*) | `{ regra: 'CLA-01', gravidade: 0 \| 1 \| 2, mensagem, item, esperado, informado, diferenca }` |
+| Por documento | `motor.js` + `regras/` | As 177 regras do CRIVO convertidas do C# (`testes/aud_*.test.mjs`, iguais ao gabarito) e as do Adevim Reforma, sobre o XML de cada NF-e, CT-e, NFS-e, NF3e e NFCom, os eventos da Reforma e o cruzamento entre notas guardadas (CRZ-*) | `{ regra: 'CLA-01', gravidade: 0 \| 1 \| 2, mensagem, item, esperado, informado, diferenca }` |
 | Da competência | `competencia.js` (antigo `motor/auditor_fiscal.js`) | Cruzamentos da escrituração do mês: documentos escriturados (`ctb_documentos`), XMLs guardados, pessoas, acumuladores, apurações gravadas × recálculo, retenções sem guia (`testes/fapur_motor.test.mjs`) | `{ id, regra: 'cfop', nivel: 'erro' \| 'aviso', titulo, texto, docId, numero, participante, valor }` |
 
 ```js
@@ -14,7 +14,7 @@ motor.conferirNfe(xml);                    // { nota, achados, piorGravidade, er
 auditarCompetencia({ competencia: '2026-09', empresa, documentos, xmls, pessoas, apuracoes, recalculo });
 ```
 
-Desde 02/11/2026 (Jarvis Reforma): o leitor aceita a NFC-e (modelo 65) e o motor roda em cada nota só as regras do modelo dela
+Desde 02/11/2026 (Adevim Reforma): o leitor aceita a NFC-e (modelo 65) e o motor roda em cada nota só as regras do modelo dela
 (`regra.modelos`); as regras ligadas à NT 2025.002-RTC trazem vigência, rejeição e natureza (`regras/vigencias.js`,
 `situacaoRejeicao()` em `conferencia.js`); `leiaute.js` é a camada do schema (XSD em `tabelas/schemas/`, ainda sem os arquivos).
 As regras que não vieram do CRIVO (`REGRAS_JARVIS` em `motor.js`) estão em `regras/nfce.js` e `regras/nt_jarvis.js`.

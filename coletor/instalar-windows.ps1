@@ -1,6 +1,6 @@
 ﻿# © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-# Coletor Jarvis › instala no Windows: confere o Node.js e o config.json, testa o token, aponta o certificado da busca
-# na SEFAZ (se ligada) e roda o diagnóstico, e cria a tarefa "Coletor Jarvis"
+# Coletor Adevim › instala no Windows: confere o Node.js e o config.json, testa o token, aponta o certificado da busca
+# na SEFAZ (se ligada) e roda o diagnóstico, e cria a tarefa "Coletor Adevim"
 # no Agendador de Tarefas, que liga o coletor quando o usuário entra no Windows e o reinicia se ele cair.
 # Uso (na pasta do coletor):  powershell -ExecutionPolicy Bypass -File instalar-windows.ps1
 #                             powershell -ExecutionPolicy Bypass -File instalar-windows.ps1 -Remover
@@ -20,9 +20,9 @@ if (-not $node) { Write-Host 'Instale o Node.js (versão 20 ou mais nova) em htt
 $versao = (& $node -v).TrimStart('v').Split('.')[0]
 if ([int]$versao -lt 20) { Write-Host "O Node.js instalado é a versão ${versao}: instale a 20 ou mais nova." -ForegroundColor Red; exit 1 }
 $config = Join-Path $pasta 'config.json'
-if (-not (Test-Path $config)) { Write-Host 'Falta o config.json nesta pasta: baixe-o no Jarvis (Reforma › Ligar uma pasta › Criar um coletor).' -ForegroundColor Red; exit 1 }
+if (-not (Test-Path $config)) { Write-Host 'Falta o config.json nesta pasta: baixe-o no Adevim (Reforma › Ligar uma pasta › Criar um coletor).' -ForegroundColor Red; exit 1 }
 
-Write-Host 'Conferindo o token com o Jarvis...'
+Write-Host 'Conferindo o token com o Adevim...'
 & $node (Join-Path $pasta 'coletor.mjs') --testar $config
 if ($LASTEXITCODE -ne 0) { Write-Host 'O teste falhou: confira o config.json (url, token e pasta).' -ForegroundColor Red; exit 1 }
 
@@ -44,6 +44,6 @@ if ($cfg.sefaz -and $cfg.sefaz.ligado -ne $false) {
 $acao = New-ScheduledTaskAction -Execute $node -Argument "`"$(Join-Path $pasta 'coletor.mjs')`" `"$config`"" -WorkingDirectory $pasta
 $gatilho = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $ajustes = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 5) -ExecutionTimeLimit ([TimeSpan]::Zero) -StartWhenAvailable
-Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $gatilho -Settings $ajustes -Description 'Jarvis: manda os XML novos da pasta para a conferência e busca na SEFAZ as notas da empresa.' -Force | Out-Null
+Register-ScheduledTask -TaskName $tarefa -Action $acao -Trigger $gatilho -Settings $ajustes -Description 'Adevim: manda os XML novos da pasta para a conferência e busca na SEFAZ as notas da empresa.' -Force | Out-Null
 Start-ScheduledTask -TaskName $tarefa
 Write-Host "Pronto: a tarefa '$tarefa' foi criada e já está rodando. O registro fica em $(Join-Path $pasta 'coletor.log')." -ForegroundColor Green

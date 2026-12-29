@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Jarvis Reforma › as notas de SAÍDA das empresas de Santa Catarina pelo serviço de download da SEF-SC (pedido do dono em
+// Adevim Reforma › as notas de SAÍDA das empresas de Santa Catarina pelo serviço de download da SEF-SC (pedido do dono em
 // 15/12/2026: "a SEFAZ não devolve as notas que a empresa emitiu"; a Distribuição DF-e nacional só entrega as notas de
 // terceiros). JavaScript puro, sem rede e sem segredo, o mesmo no servidor (Deno, função reforma-sefsc) e nos testes (Node,
 // testes/ref_sefsc.test.mjs).
@@ -79,9 +79,9 @@ const alnum = (v) => String(v ?? '').toUpperCase().replace(/[^0-9A-Z]/g, '');
 
 /**
  * O pedido distNFeSC (BT §04.2), numa linha só (588: nada entre as tags). cnpj: o da empresa consultada (14, números ou
- * alfanumérico); ultNSU: o último NSU que o Jarvis já tem da empresa (0 na primeira vez).
+ * alfanumérico); ultNSU: o último NSU que o Adevim já tem da empresa (0 na primeira vez).
  */
-export function xmlPedido({ cnpj, ultNSU = 0, ator = ATOR.emitente, xml = true, verAplic = 'Jarvis Reforma', ambiente = 'producao' } = {}) {
+export function xmlPedido({ cnpj, ultNSU = 0, ator = ATOR.emitente, xml = true, verAplic = 'Adevim Reforma', ambiente = 'producao' } = {}) {
   const doc = alnum(cnpj);
   if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(doc)) throw new Error('CNPJ da empresa inválido para a SEF-SC.');
   if (!Object.values(ATOR).includes(Number(ator))) throw new Error('indAtor inválido.');
@@ -171,8 +171,8 @@ export function decidir(ret) {
   if (c === 118 && n >= LOTE_MAXIMO) return { situacao: 'tem_mais', continuar: true, esperaMs: 0, zerarNsu: false, texto: `${cod}: lote cheio, há mais documentos.` };
   if (c === 118 || c === 117) return { situacao: 'sincronizado', continuar: false, esperaMs: ESPERA.sincronizado, zerarNsu: false, texto: `${cod}. Tudo o que a SEF-SC tinha foi recebido: a próxima consulta desta empresa só depois de 12 horas (regra da SEF-SC).` };
   if (c === 110) return { situacao: 'reprocessando', continuar: false, esperaMs: ESPERA.reprocessando, zerarNsu: false, texto: `${cod}. A SEF-SC pede 1 hora antes de tentar de novo.` };
-  if (c === 657) return { situacao: 'bloqueado', continuar: false, esperaMs: ESPERA.bloqueio, zerarNsu: false, texto: `${cod}. A SEF-SC bloqueou as consultas por excesso de tentativas: o Jarvis espera 12 horas.` };
-  if (c === 8002) return { situacao: 'sem_vinculo', continuar: false, esperaMs: ESPERA.semVinculo, zerarNsu: false, texto: `${cod}. O titular do certificado não está cadastrado na SEF-SC como contabilista desta empresa: confira o vínculo no SAT. O Jarvis não tenta de novo por 7 dias (insistir leva a bloqueio), a não ser que alguém peça "Buscar agora".` };
+  if (c === 657) return { situacao: 'bloqueado', continuar: false, esperaMs: ESPERA.bloqueio, zerarNsu: false, texto: `${cod}. A SEF-SC bloqueou as consultas por excesso de tentativas: o Adevim espera 12 horas.` };
+  if (c === 8002) return { situacao: 'sem_vinculo', continuar: false, esperaMs: ESPERA.semVinculo, zerarNsu: false, texto: `${cod}. O titular do certificado não está cadastrado na SEF-SC como contabilista desta empresa: confira o vínculo no SAT. O Adevim não tenta de novo por 7 dias (insistir leva a bloqueio), a não ser que alguém peça "Buscar agora".` };
   if (c >= 280 && c <= 286) return { situacao: 'certificado', continuar: false, esperaMs: ESPERA.certificado, zerarNsu: false, texto: `${cod}. A SEF-SC recusou o certificado do contador: confira a validade e se é um A1 ICP-Brasil.` };
   if (c === 632 || c === 589 || c === 217 || c === 8001) return { situacao: 'fora_do_periodo', continuar: false, esperaMs: ESPERA.falha, zerarNsu: true, texto: `${cod}. O NSU guardado não serve mais: a próxima consulta recomeça do início do período disponível.` };
   return { situacao: 'falha', continuar: false, esperaMs: ESPERA.falha, zerarNsu: false, texto: `${cod}.` };
@@ -203,7 +203,7 @@ export async function buscarEmpresa({ cnpj, ultNSU = 0, maxLotes = LOTES_POR_EMP
       await receber(docs);
       const maior = Math.max(ret.ultNSU || 0, ...docs.map((x) => x.nsu));
       if (!(maior > nsu)) { // a SEF-SC não andou: parar, para não repetir o mesmo pedido
-        Object.assign(r, { situacao: 'sincronizado', esperaMs: ESPERA.sincronizado, texto: `${d.texto} (o NSU não avançou: o Jarvis espera 12 horas)` });
+        Object.assign(r, { situacao: 'sincronizado', esperaMs: ESPERA.sincronizado, texto: `${d.texto} (o NSU não avançou: o Adevim espera 12 horas)` });
         break;
       }
       nsu = maior;

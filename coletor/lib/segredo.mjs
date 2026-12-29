@@ -1,9 +1,9 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › onde fica o caminho do .pfx e a senha do certificado: SÓ neste computador, num arquivo à parte do
+// Coletor Adevim › onde fica o caminho do .pfx e a senha do certificado: SÓ neste computador, num arquivo à parte do
 // config.json (segredo-sefaz.json). No Windows, cifrado com a DPAPI do usuário (ProtectedData, escopo CurrentUser, pelo
 // PowerShell que já vem no Windows): só o mesmo usuário, neste mesmo computador, abre — copiar o arquivo para outra máquina
 // não adianta. Fora do Windows, o arquivo fica com permissão só do dono (600) e o README avisa que não é cifrado.
-// A senha nunca vai para o log nem para o Jarvis. Testes: testes/coletor_sefaz.test.mjs (a DPAPI de verdade quando o
+// A senha nunca vai para o log nem para o Adevim. Testes: testes/coletor_sefaz.test.mjs (a DPAPI de verdade quando o
 // teste roda no Windows; a troca por uma de mentira nos outros).
 import fs from 'node:fs';
 import path from 'node:path';

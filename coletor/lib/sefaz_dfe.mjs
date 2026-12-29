@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 // Captura de documentos › a parte PURA do cliente da Distribuição DF-e, usada nos DOIS lados (26/11/2026):
 //   • no servidor, pela função captura-nfe (captura-nfe/sefaz.ts reexporta daqui e soma a leitura dos documentos);
-//   • no Coletor Jarvis do computador da empresa (ops/coletor-xml/lib/sefaz_dfe.mjs é uma CÓPIA deste arquivo, refeita por
+//   • no Coletor Adevim do computador da empresa (ops/coletor-xml/lib/sefaz_dfe.mjs é uma CÓPIA deste arquivo, refeita por
 //     `node ops/coletor-xml/copiar-sefaz.mjs`; o teste coletor_sefaz.test.mjs acusa a diferença).
 // Por que dois lados: a SEFAZ (IIS) só pede o certificado do cliente por RENEGOCIAÇÃO TLS depois do pedido (conferido em
 // 26/11/2026 com o openssl: www1.nfe, www1.cte e www.nfe — a recepção de eventos — respondem "No client certificate CA

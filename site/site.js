@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Site institucional do Jarvis: menu, animações ao rolar, tour do produto, planos mensal/anual, vídeo, formulários
-// (gravam em site_contatos, só a equipe Jarvis lê) e contatos públicos da Central (plataforma_config).
+// Site institucional do Adevim: menu, animações ao rolar, tour do produto, planos mensal/anual, vídeo, formulários
+// (gravam em site_contatos, só a equipe Adevim lê) e contatos públicos da Central (plataforma_config).
 (()=>{
 const d=document,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
 d.documentElement.classList.add('js');
@@ -62,7 +62,7 @@ $$('.alterna button').forEach(b=>b.addEventListener('click',()=>{const anual=b.d
  $$('[data-mensal]').forEach(el=>{el.textContent=anual?el.dataset.anual:el.dataset.mensal});$$('[data-obs-anual]').forEach(el=>{el.textContent=anual?el.dataset.obsAnual:el.dataset.obsMensal});
  $$('a[data-assina]').forEach(a=>{a.href=a.getAttribute('href').replace(/&ciclo=anual$/,'')+(anual?'&ciclo=anual':'')})}));
 // Planos: abas por produto (o id do painel é a âncora: planos/#erp, #ecommerce, #contabilidade); data-antigo é a âncora de
-// antes (planos/#auditoria abre a aba do Jarvis Reforma, que era o Jarvis Auditor).
+// antes (planos/#auditoria abre a aba do Adevim Reforma, que era o Adevim Auditor).
 const abasP=$$('.prod-abas [role=tab]');
 if(abasP.length){const alvo=a=>a.getAttribute('aria-controls'),mostrar=id=>abasP.forEach(a=>{const on=alvo(a)===id;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;const p=d.getElementById(alvo(a));if(p)p.hidden=!on});
  const daHash=()=>abasP.find(a=>'#'+alvo(a)===location.hash||(a.dataset.antigo&&'#'+a.dataset.antigo===location.hash));mostrar(alvo(daHash()||abasP[0]));
@@ -75,7 +75,7 @@ const fechar=()=>{if(!mv)return;mv.classList.remove('on');mv.querySelector('vide
 // Contatos públicos (WhatsApp, e-mail, horário, dados do fornecedor)
 if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&$('[data-cfg]')){fetch(`${cfg.supabaseUrl}/rest/v1/plataforma_config?select=chave,valor`,{headers:{apikey:cfg.supabaseAnonKey,Authorization:`Bearer ${cfg.supabaseAnonKey}`}}).then(r=>r.ok?r.json():[]).then(l=>{const c=Object.fromEntries(l.map(x=>[x.chave,x.valor]));
  $$('[data-cfg]').forEach(el=>{const k=el.dataset.cfg,v=c[k];if(!v){if(el.dataset.esconde!==undefined)el.closest(el.dataset.esconde||'*').hidden=true;return}
-  if(k==='suporte_whatsapp'){const n=v.replace(/\D/g,'');if(el.tagName==='A')el.href=`https://wa.me/${n}?text=${encodeURIComponent(el.dataset.msg||'Olá! Quero conhecer o Jarvis.')}`;const t=el.querySelector('[data-txt]');if(t)t.textContent=n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3')}
+  if(k==='suporte_whatsapp'){const n=v.replace(/\D/g,'');if(el.tagName==='A')el.href=`https://wa.me/${n}?text=${encodeURIComponent(el.dataset.msg||'Olá! Quero conhecer o Adevim.')}`;const t=el.querySelector('[data-txt]');if(t)t.textContent=n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3')}
   else if(k==='suporte_email'){if(el.tagName==='A')el.href='mailto:'+v;const t=el.querySelector('[data-txt]')||el;t.textContent=v}
   else{const t=el.querySelector('[data-txt]')||el;t.textContent=v}})}).catch(()=>{})}
 // Formulários → site_contatos
@@ -91,7 +91,7 @@ $$('form[data-contato]').forEach(f=>f.addEventListener('submit',async e=>{e.prev
   f.reset();ret.className='ret ok';ret.textContent=f.dataset.ok||'Mensagem enviada! Respondemos em até 1 dia útil.'}
  catch(x){ret.className='ret erro';ret.textContent=x.message}finally{b.disabled=false}}));
 // Assunto vindo do link (contato/?assunto=parceria)
-// ?produto=auditoria é o id antigo do Jarvis Reforma e ?produto=erp-core, o do ERP até 27/12/2026.
+// ?produto=auditoria é o id antigo do Adevim Reforma e ?produto=erp-core, o do ERP até 27/12/2026.
 const qs=new URLSearchParams(location.search),as=qs.get('assunto'),pq={auditoria:'reforma-tributaria','erp-core':'erp'}[qs.get('produto')]||qs.get('produto');if(as&&$('form[data-contato] select[name=assunto]'))$('form[data-contato] select[name=assunto]').value=as;
 if(pq&&$('form[data-contato] select[name=produto]'))$('form[data-contato] select[name=produto]').value=pq;
 // Busca da ajuda pública
@@ -106,7 +106,7 @@ const at=$('[data-atendimento]');if(at){const ret=at.querySelector('.ret'),uuid=
  const enviar=async(corpo,ok)=>{if(!cfg.supabaseUrl){ret.className='ret erro';ret.textContent='Fora do ar agora. Tente mais tarde.';return false}ret.className='ret';ret.textContent='Enviando…';
   try{const r=await fetch(`${cfg.supabaseUrl}/functions/v1/central-atendimento/publico`,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.supabaseAnonKey||''},body:JSON.stringify(corpo)});const j=await r.json().catch(()=>({}));
    if(!r.ok||!j.ok)throw Error(j.erro||'Não foi possível agora. Tente de novo.');ret.className='ret ok';ret.textContent=ok;return true}catch(x){ret.className='ret erro';ret.textContent=x.message;return false}};
- if(td&&uuid.test(td)){at.querySelector('[data-at-titulo]').textContent=canal==='whatsapp'?'Parar as mensagens no WhatsApp':'Parar os e-mails do Jarvis';at.querySelector('[data-at-texto]').hidden=true;const box=at.querySelector('[data-at-descadastro]');box.hidden=false;
+ if(td&&uuid.test(td)){at.querySelector('[data-at-titulo]').textContent=canal==='whatsapp'?'Parar as mensagens no WhatsApp':'Parar os e-mails do Adevim';at.querySelector('[data-at-texto]').hidden=true;const box=at.querySelector('[data-at-descadastro]');box.hidden=false;
   box.querySelector('[data-at-confirmar]').addEventListener('click',async e=>{e.target.disabled=true;if(await enviar({acao:'descadastro',t:td,c:canal},'Pronto: você não vai mais receber estas mensagens. Se mudar de ideia, fale com a equipe.'))box.hidden=true;else e.target.disabled=false})}
  else if(tp&&uuid.test(tp)){at.querySelector('[data-at-titulo]').textContent='Como foi o nosso atendimento?';at.querySelector('[data-at-texto]').hidden=true;const box=at.querySelector('[data-at-pesquisa]'),bt=box.querySelector('[data-at-enviar]');box.hidden=false;let nota=0;
   const marcar=n=>{nota=n;box.querySelectorAll('[data-at-nota]').forEach(b=>{const s=Number(b.dataset.atNota)===n;b.setAttribute('aria-pressed',String(s));b.classList.toggle('pri',s)});bt.disabled=!n};

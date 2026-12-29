@@ -1,4 +1,4 @@
-# Jarvis Normas — o motor
+# Adevim Normas — o motor
 
 Entrada: `index.js`. Tudo puro (sem DOM), igual no navegador e no Node. Testes: `testes/nor_*.test.mjs`.
 

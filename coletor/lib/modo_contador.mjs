@@ -1,10 +1,10 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Coletor Jarvis › o programa no MODO CONTADOR (config.json › "modo": "contador", desde a 2.7.0): o coletor.mjs passa para
+// Coletor Adevim › o programa no MODO CONTADOR (config.json › "modo": "contador", desde a 2.7.0): o coletor.mjs passa para
 // cá logo depois de ler o config.json. Os comandos são os mesmos do modo da empresa, para o instalador (instalar.ps1):
 //   node coletor.mjs [config.json]                  liga (uma volta agora e depois de 5 em 5 minutos)
 //   node coletor.mjs --uma-vez                      uma volta e sai
 //   node coletor.mjs --testar                       confere o token
-//   node coletor.mjs --contador                     o contador (nome e CPF) e as empresas pelo Jarvis, numa linha JSON
+//   node coletor.mjs --contador                     o contador (nome e CPF) e as empresas pelo Adevim, numa linha JSON
 //   node coletor.mjs --certificado [--pfx=<arquivo> --senha-stdin --cpf=<CPF>]  aponta o e-CPF (fica só aqui, cifrado)
 //   node coletor.mjs --diagnostico                  o token, o certificado (o CPF do contador) e a conexão com a SEF-SC
 // O certificado fica no mesmo segredo-sefaz.json do modo da empresa (DPAPI do Windows; lib/segredo.mjs). A atualização
@@ -39,8 +39,8 @@ export async function diagnosticoContador(dep) {
   try {
     const r = await dep.enviar({ acao: 'coletor_estado' });
     if (r.status === 200) { estado = r.corpo || {}; passos.push({ nome: 'Token do Coletor do contador', ok: true, mensagem: `aceito ("${estado.coletor}"; ${Number(estado.empresas) || 0} empresa(s) de SC na conta).` }); }
-    else passos.push({ nome: 'Token do Coletor do contador', ok: false, mensagem: `o Jarvis respondeu ${r.status}: ${r.corpo?.error || 'erro'}. Baixe o Coletor do contador de novo no Jarvis Reforma.` });
-  } catch (e) { passos.push({ nome: 'Token do Coletor do contador', ok: false, mensagem: `sem conexão com o Jarvis (${e?.message || e}).` }); }
+    else passos.push({ nome: 'Token do Coletor do contador', ok: false, mensagem: `o Adevim respondeu ${r.status}: ${r.corpo?.error || 'erro'}. Baixe o Coletor do contador de novo no Adevim Reforma.` });
+  } catch (e) { passos.push({ nome: 'Token do Coletor do contador', ok: false, mensagem: `sem conexão com o Adevim (${e?.message || e}).` }); }
   let cert = null;
   try { cert = dep.certificado(); } catch (e) { passos.push({ nome: 'Certificado do contador', ok: false, mensagem: String(e?.message || e) }); }
   if (cert) {
@@ -50,10 +50,10 @@ export async function diagnosticoContador(dep) {
     const ok = !venceu && !!cpf && doContador !== false;
     passos.push({ nome: 'Certificado do contador', ok, mensagem: venceu ? `${cert.titular}: venceu em ${cert.validade.toLocaleDateString('pt-BR')}.`
       : !cpf ? `${cert.titular}: não é um e-CPF (a SEF-SC atende o contabilista pelo CPF dele).`
-      : doContador === false ? `${cert.titular} (CPF ${mascarar(cpf)}) não é o contador responsável cadastrado no Jarvis (${estado.contador.nome}, CPF ${mascarar(estado.contador.cpf)}).`
+      : doContador === false ? `${cert.titular} (CPF ${mascarar(cpf)}) não é o contador responsável cadastrado no Adevim (${estado.contador.nome}, CPF ${mascarar(estado.contador.cpf)}).`
       : `${cert.titular} (CPF ${mascarar(cpf)}), válido até ${cert.validade.toLocaleDateString('pt-BR')}.` });
   }
-  for (const a of estado?.avisos || []) passos.push({ nome: 'Aviso do Jarvis', ok: null, mensagem: a });
+  for (const a of estado?.avisos || []) passos.push({ nome: 'Aviso do Adevim', ok: null, mensagem: a });
   try {
     const t = await dep.testarTls(SC.ENDERECO);
     passos.push({ nome: 'Conexão com a SEF-SC', ok: true, mensagem: `${t.protocolo} com o servidor da SEF-SC (certificado de ${t.emissor || 'AC conhecida'}).` });
@@ -75,8 +75,8 @@ function lerEntrada() {
 
 /** O programa inteiro do modo contador. Não volta: sai (os comandos) ou fica ligado (a volta de N em N minutos). */
 export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) {
-  if (!/^https:\/\//.test(cfg.url || '')) { console.error('config.json: "url" precisa ser o endereço https da função reforma-sefsc (vem no pacote baixado no Jarvis).'); process.exit(1); }
-  if (!TOKEN.test(cfg.token || '')) { console.error('config.json: "token" precisa ser o token do Coletor do contador (jvs_…), que vem no pacote baixado no Jarvis Reforma › Parâmetros › Certificado do contador.'); process.exit(1); }
+  if (!/^https:\/\//.test(cfg.url || '')) { console.error('config.json: "url" precisa ser o endereço https da função reforma-sefsc (vem no pacote baixado no Adevim).'); process.exit(1); }
+  if (!TOKEN.test(cfg.token || '')) { console.error('config.json: "token" precisa ser o token do Coletor do contador (jvs_…), que vem no pacote baixado no Adevim Reforma › Parâmetros › Certificado do contador.'); process.exit(1); }
   const computador = String(cfg.computador || os.hostname()).slice(0, 80);
   const opcao = (nome) => args.find((a) => a.startsWith(`--${nome}=`))?.slice(nome.length + 3) ?? null;
   const arqSegredo = path.resolve(pastaDoConfig, cfg.segredo || './segredo-sefaz.json');
@@ -100,7 +100,7 @@ export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) 
 
   if (args.includes('--certificado')) {
     const semPerguntas = opcao('pfx') !== null;
-    if (!semPerguntas) console.log('Aponte o certificado A1 (e-CPF) do contador, .pfx. O caminho e a senha ficam SÓ neste computador, cifrados pelo Windows (DPAPI); nada disso vai para o Jarvis.');
+    if (!semPerguntas) console.log('Aponte o certificado A1 (e-CPF) do contador, .pfx. O caminho e a senha ficam SÓ neste computador, cifrados pelo Windows (DPAPI); nada disso vai para o Adevim.');
     const caminho = (semPerguntas ? opcao('pfx') : String(await perguntar('Caminho do arquivo .pfx: '))).trim().replace(/^"|"$/g, '');
     if (!caminho || !fs.existsSync(caminho)) { console.error(`Não achei o arquivo "${caminho}".`); process.exit(1); }
     const senha = semPerguntas ? (args.includes('--senha-stdin') ? await lerEntrada() : '') : await perguntar('Senha do certificado (não aparece na tela): ', { oculto: true });
@@ -109,7 +109,7 @@ export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) 
       const cpf = cpfDoCertificado(c);
       const esperado = so(opcao('cpf')) || cpfContador;
       if (!cpf) { console.error(`O certificado de ${c.titular} não é um e-CPF: a SEF-SC atende o contabilista pelo CPF dele. Escolha o e-CPF do contador.`); process.exit(3); }
-      if (esperado.length === 11 && cpf !== esperado) { console.error(`O certificado é de ${c.titular} (CPF ${mascarar(cpf)}), e o contador responsável cadastrado no Jarvis é o CPF ${mascarar(esperado)}: escolha o e-CPF do contador.`); process.exit(3); }
+      if (esperado.length === 11 && cpf !== esperado) { console.error(`O certificado é de ${c.titular} (CPF ${mascarar(cpf)}), e o contador responsável cadastrado no Adevim é o CPF ${mascarar(esperado)}: escolha o e-CPF do contador.`); process.exit(3); }
       if (Date.now() > c.validade.getTime()) { console.error(`O certificado de ${c.titular} venceu em ${c.validade.toLocaleDateString('pt-BR')}: use o novo.`); process.exit(4); }
       const forma = gravarSegredo(arqSegredo, { pfx: path.resolve(caminho), senha });
       console.log(`Certificado de ${c.titular} (CPF ${mascarar(cpf)}), válido até ${c.validade.toLocaleDateString('pt-BR')}. Guardado em ${arqSegredo} (${forma === 'dpapi' ? 'cifrado com a DPAPI do Windows' : 'arquivo só do seu usuário'}).`);
@@ -129,11 +129,11 @@ export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) 
   if (args.includes('--contador') || args.includes('--testar')) {
     try {
       const r = await enviar({ acao: 'coletor_estado', certificado: certParaJarvis() });
-      if (r.status !== 200) { console.error(`O Jarvis respondeu ${r.status}: ${r.corpo?.error || 'erro'}`); process.exit(1); }
+      if (r.status !== 200) { console.error(`O Adevim respondeu ${r.status}: ${r.corpo?.error || 'erro'}`); process.exit(1); }
       if (args.includes('--contador')) console.log(JSON.stringify({ coletor: r.corpo.coletor || '', contador: r.corpo.contador || null, empresas: Number(r.corpo.empresas) || 0, conta: r.corpo.conta_tipo || '' }));
       else log(`Tudo certo: Coletor do contador "${r.corpo.coletor}" (${Number(r.corpo.empresas) || 0} empresa(s) de SC). ${fs.existsSync(arqSegredo) ? 'Certificado apontado.' : 'Falta apontar o e-CPF do contador.'}${(r.corpo.avisos || []).map((a) => ` ${a}`).join('')}`);
       process.exit(0);
-    } catch (e) { console.error(`Sem conexão com o Jarvis: ${e.message}`); process.exit(1); }
+    } catch (e) { console.error(`Sem conexão com o Adevim: ${e.message}`); process.exit(1); }
   }
 
   if (args.includes('--diagnostico')) {
@@ -151,14 +151,14 @@ export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) 
     if (rodando || parado) return;
     rodando = true;
     try {
-      // o certificado em uso vai para a tela do Jarvis ao ligar e de 6 em 6 horas
+      // o certificado em uso vai para a tela do Adevim ao ligar e de 6 em 6 horas
       if (Date.now() - estadoEm > 6 * 3600_000) {
         const e = await enviar({ acao: 'coletor_estado', certificado: certParaJarvis() }).catch(() => null);
-        if (e?.status === 200) { estadoEm = Date.now(); for (const a of e.corpo?.avisos || []) log(`Aviso do Jarvis: ${a}`); }
+        if (e?.status === 200) { estadoEm = Date.now(); for (const a of e.corpo?.avisos || []) log(`Aviso do Adevim: ${a}`); }
       }
       const r = await umaVoltaContador({ enviar, certificado, abrirRede: (c) => redeSefaz(c, { ca: cadeia }), log });
       log(r.resumo);
-      if (r.parou?.acao === 'parar') { parado = true; log('O Coletor do contador parou (o Jarvis recusou o token). Baixe o pacote de novo no Jarvis Reforma › Parâmetros › Certificado do contador.'); }
+      if (r.parou?.acao === 'parar') { parado = true; log('O Coletor do contador parou (o Adevim recusou o token). Baixe o pacote de novo no Adevim Reforma › Parâmetros › Certificado do contador.'); }
     } catch (e) { log(`SEF-SC: erro na volta: ${e?.message || e}`); }
     rodando = false;
   };
@@ -186,7 +186,7 @@ export async function ligarContador({ cfg, arquivo, pastaDoConfig, args, log }) 
     atualizando = false;
   };
 
-  log(`Coletor Jarvis ${VERSAO} ligado no MODO CONTADOR (${computador}): notas de saída das empresas de SC pela SEF-SC, de ${minutos} em ${minutos} minuto(s) (a espera de 12 horas da SEF-SC vale por empresa). Config: ${arquivo}`);
+  log(`Coletor Adevim ${VERSAO} ligado no MODO CONTADOR (${computador}): notas de saída das empresas de SC pela SEF-SC, de ${minutos} em ${minutos} minuto(s) (a espera de 12 horas da SEF-SC vale por empresa). Config: ${arquivo}`);
   await volta();
   if (args.includes('--uma-vez')) process.exit(parado ? 1 : 0);
   setInterval(() => { volta(); }, minutos * 60000);
