@@ -14,13 +14,6 @@ svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-wi
 .wrap{width:min(1200px,88%);margin-inline:auto}
 .line,.flex,.btn,.mini,.logo,.navlinks,.kicker{display:flex;align-items:center;gap:12px}
 .line{justify-content:space-between}
-.skip{position:fixed;top:-200px;z-index:20;padding:16px;background:var(--bg)}
-.skip:focus{top:0}
-header{position:relative;z-index:5;border-bottom:1px solid #ffffff13;background:#040913}
-nav{height:82px;font-size:15px}
-.logo{font:700 30px/1 Manrope,sans-serif;letter-spacing:-1.5px;gap:9px}
-.logo img{width:39px;height:39px;border-radius:11px}
-.navlinks{gap:clamp(20px,3vw,48px);color:#c1cde0}
 .btn,.mini{justify-content:center;min-height:52px;border-radius:12px;padding:0 24px;font-weight:700;font-size:15px;gap:10px;line-height:1.25;text-align:center}
 .btn:hover{transform:translateY(-2px)}
 .primary{background:linear-gradient(118deg,var(--accent),var(--end));color:#031222;box-shadow:0 8px 38px var(--glow)}
@@ -28,9 +21,6 @@ nav{height:82px;font-size:15px}
 .outline,.mini{border:1px solid #ffffff38;background:#ffffff05}
 .outline:hover,.mini:hover{border-color:var(--accent);background:#ffffff0c}
 .mini{width:42px;min-height:42px;padding:0}
-nav .btn{min-height:42px;padding:0 19px;font-size:14px}
-nav .text{font-weight:bold;padding:10px 15px}
-.menu{display:none}
 .kicker{font-size:14px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);line-height:1.45}
 h1,h2,h3,h4{font-family:Manrope,Arial,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1.08}
 em{font:italic 400 1.02em/1.14 "Playfair Display",Georgia,serif;letter-spacing:-.045em;background:linear-gradient(110deg,var(--accent) 20%,var(--end));background-clip:text;color:transparent;display:inline-block;padding:0 .13em .14em .03em;margin:0 -.08em -.12em -.03em}
@@ -51,22 +41,12 @@ details a{text-decoration:underline}
 .cta h2{font-size:clamp(32px,3vw,47px)}
 .cta p{margin:12px 0 0}
 .cta .btn{flex:none}
-footer{padding:52px 0}
-.footlinks{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap;font-size:14px}
-.footlinks .logo{margin-right:auto}
-footer p{font-size:13px;margin-top:33px}
-dialog{background:#0a1529;color:inherit;border:1px solid var(--line);width:min(600px,94%);padding:28px;border-radius:18px}
-dialog h2{font-size:28px}
-dialog::backdrop{background:#010712bf;backdrop-filter:blur(7px)}
-#logins{margin-top:24px}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 :root{--sub:#b9c8df;--bg:#040711}
 .fiscal{--accent:#56f6df;--end:#67baff;--ink:#02675f;--tint:#21dfce}
 .normas{--accent:#71ccff;--end:#919aff;--ink:#214dbf;--tint:#5b88fa}
 .pessoas{--accent:#c7a0ff;--end:#ffacf3;--ink:#7436ba;--tint:#c388fe}
 .loja{--accent:#ffca79;--end:#ff7848;--ink:#a43e0f;--tint:#ff985a}
-header{background:#040812;border-color:#ffffff18}
-nav .agendar{background:#f0f6ff;color:#080d1d;border:0}
 .btn{border-radius:100px}
 #stage{background:linear-gradient(140deg,#050916,#040815 58%,#030713);overflow:hidden;position:relative;isolation:isolate}
 #show{position:relative}
@@ -111,13 +91,8 @@ nav .agendar{background:#f0f6ff;color:#080d1d;border:0}
 .price{font-size:14px;display:block;color:#9fb0c9;margin-top:7px}
 .price b{color:#e5edff}
 .faq{display:grid;grid-template-columns:39% 54%;gap:7%}
-#logins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#logins a{border:1px solid var(--line);padding:13px;border-radius:14px;font-weight:700;font-size:15px}
-#logins a:hover{background:#ffffff0a}
-#logins .icon{width:36px;height:36px;border-radius:10px}
 @media(max-width:1050px){
 .wrap{width:92%}
-.navlinks{gap:20px}
 .btn{padding-inline:18px}
 .feature{min-height:525px}
 .track small{display:none}
@@ -127,9 +102,6 @@ nav .agendar{background:#f0f6ff;color:#080d1d;border:0}
 .film{gap:12px}
 }
 @media(max-width:900px){
-.navlinks{display:none;position:absolute;top:100%;left:0;right:0;padding:24px 5%;background:#081329;border-bottom:1px solid var(--line)}
-.navlinks.open{display:grid}
-.menu{display:flex}
 .faq,#list{grid-template-columns:1fr;gap:0}
 .faq h2{margin-bottom:35px}
 .product p{font-size:16px}
@@ -141,10 +113,6 @@ nav .agendar{background:#f0f6ff;color:#080d1d;border:0}
 }
 @media(max-width:740px){
 .wrap{width:89%}
-nav{height:65px}
-.logo{font-size:26px}
-.logo img{width:34px;height:34px}
-.agendar{display:none}
 .feature{grid-template-columns:1fr;min-height:0;padding-block:33px 0}
 .kicker{font-size:12px;gap:8px}
 .kicker svg{width:19px;height:19px}
@@ -162,17 +130,11 @@ nav{height:65px}
 .suite,.faq,.cta{padding-block:58px}
 .suite .line{display:block}
 .suite .btn{margin-top:24px;width:fit-content}
-.footlinks .logo{width:100%}
 #list{margin-top:25px}
 .product{gap:12px}
 .product .icon{width:33px;height:33px;border-radius:9px}
 .product p{font-size:14px}
 .product strong{font-size:17px}
-#logins{gap:7px}
-#logins a{font-size:14px;gap:7px;padding:10px 5px}
-#logins .icon{width:25px;height:25px;border:none;background:none}
-#logins svg{width:20px;height:20px}
-dialog{padding:20px 12px}
 }
 @media(max-width:410px){
 .feature .actions .btn{padding-inline:11px}
@@ -184,8 +146,6 @@ dialog{padding:20px 12px}
 .track strong{font-size:13px}
 #motion{min-height:32px;width:32px}
 .film{gap:5px}
-#logins a{gap:0;justify-content:center}
-#logins .icon{display:none}
 }
 /* A pausa preserva a cena. As demonstrações ficam no resultado final. */
 @keyframes lettering{from{opacity:0;translate:0 22px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
@@ -270,7 +230,6 @@ dialog{padding:20px 12px}
 #slides .slide[hidden]{display:block;visibility:hidden;pointer-events:none}
 @media(max-width:810px){#slides .slide{align-self:start}}
 .chooseMobile,[hidden]:not(.slide){display:none}
-.navlinks{gap:clamp(16px,2.1vw,34px)}
 .slide a+a{margin-left:22px;color:#e5edff;display:inline-block}
 .slide a{display:inline-block;margin-top:4px}
 .trust{padding:70px 0 90px;overflow:hidden;background:radial-gradient(ellipse at 73% 23%,#11377562,transparent 45%),linear-gradient(160deg,#050c1c,#07101d);border-bottom:1px solid var(--line)}
@@ -347,15 +306,11 @@ dialog{padding:20px 12px}
 #rates .benefits{animation:planIn .25s ease}
 }
 @media(max-width:1100px){
-.navlinks{font-size:14px;gap:17px}
 #offers{padding:26px 23px}
 .protections{column-gap:30px}
 .pricing{gap:2%}
 }
 @media(max-width:990px){
-.navlinks{display:none;position:absolute;top:100%;left:0;right:0;padding:24px 5%;background:#081329;border-bottom:1px solid var(--line)}
-.navlinks.open{display:grid}
-.menu{display:flex}
 .protections{grid-template-columns:1fr 1fr}
 .pricing{grid-template-columns:1fr;gap:16px}
 #choose{display:none}

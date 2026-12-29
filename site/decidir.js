@@ -19,6 +19,19 @@ export function historicoDispo(linhas, hoje, dias = 90) {
   return { barras, medidos: medidos.length, comFalha: medidos.filter((b) => b.estado === 'parte').length, testes: medidos.reduce((s, b) => s + b.testes, 0), respondeu: medidos.reduce((s, b) => s + b.respondeu, 0) };
 }
 
+/** Todos os sistemas somados, do primeiro dia medido até hoje (no máximo 60 dias), para o início do site; sem medição, null. */
+export function somaDispo(linhas, hoje) {
+  const por = new Map();
+  for (const l of linhas.filter((x) => x.testes)) {
+    const x = por.get(l.dia) || { dia: l.dia, testes: 0, respondeu: 0 };
+    x.testes += l.testes; x.respondeu += l.respondeu; por.set(l.dia, x);
+  }
+  const h = historicoDispo([...por.values()], hoje, 60);
+  if (!h.medidos) return null;
+  const barras = h.barras.slice(h.barras.findIndex((b) => b.testes));
+  return { ...h, barras, desde: barras[0].dia };
+}
+
 /**
  * r: { perfil: 'empresa'|'escritorio'|'mei', regime: 'simples'|'outro', industria, online, pedidos, pessoas, usuarios,
  *      empresas, documentos, quer: ['gestao','notas','normas','pessoas','seguranca','economia','folha','servicos','nfse'] }

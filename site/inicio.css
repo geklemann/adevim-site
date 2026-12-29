@@ -1,0 +1,54 @@
+/* © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md. */
+/* As seções do início abaixo da segurança dos dados (28/12/2026): Descubra o seu, Demonstrações, Grátis, Como tudo se liga,
+   Novidades e Disponibilidade. As quatro primeiras em abas. Cores e botões vêm de site/vitrine/static/portal.css. */
+/* seções novas */
+.nv{padding:86px 0;border-bottom:1px solid #ffffff1a}
+.nv{scroll-margin-top:74px}.nv .cab{max-width:760px}.nv .cab p{margin-top:14px;font-size:18px}
+.nv .kicker{margin-bottom:13px}
+.pil{display:flex;flex-wrap:wrap;gap:9px}
+.pil button{min-height:48px;padding:0 18px;border:1px solid #ffffff36;border-radius:99px;font-weight:600;font-size:15px;color:#e8f0fc;text-align:left}
+.pil button:hover{border-color:var(--accent)}.pil button[aria-pressed=true]{background:#e9fffb;border-color:#e9fffb;color:#04211d}
+#descubra{background:linear-gradient(150deg,#062a30,#071a30 60%,#050c1c)}
+.dq{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:34px}
+.dq h3{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}.dq .pil+h3{margin-top:30px}
+.dr{background:#04101f;border:1px solid color-mix(in srgb,var(--tom) 45%,transparent);border-radius:26px;padding:clamp(24px,3.4vw,40px)}
+.dr .icon{width:66px;height:66px;border-radius:19px}.dr h3{font-size:clamp(28px,3vw,40px);margin:20px 0 10px;letter-spacing:-.045em}.dr p{font-size:17px}
+.dr .btn{flex:1 1 180px}.dr .junto a{text-decoration:underline}.dr .junto{margin-top:20px;padding-top:18px;border-top:1px solid #ffffff20;font-size:15px}
+.acs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+#demonstracoes{background:#050a16}
+.dm{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}
+.dm .lis{display:grid;gap:4px}
+.dm .lis button{display:flex;align-items:center;gap:13px;min-height:54px;padding:6px 12px;border-radius:14px;text-align:left;font-weight:600;font-size:16px;color:#d7e2f2}
+.dm .lis .icon{width:38px;height:38px;border-radius:11px}
+.dm .lis button[aria-pressed=true]{background:#ffffff14;color:#fff}
+.qd{border-radius:20px;overflow:hidden;background:#0b162b;border:1px solid #ffffff2a}
+.qd img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;height:auto;background:#0d1b33}
+.qd>div{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 24px}.qd>div>div{flex:1 1 280px}
+.qd b{font:700 22px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.03em}.qd p{margin-top:4px;font-size:16px}
+#gratis{background:#0c1f3d}
+.gt{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:36px}
+.gt article{display:flex;flex-direction:column;align-items:flex-start;padding:28px;border-radius:24px;background:#071429}.gt article:first-child{background:#0f6b62}.gt .claro{background:#fff;color:#04302b;border-color:#fff}.gt article:first-child p{color:#e2fffa}
+.gt h3{font-size:25px;letter-spacing:-.035em}.gt p{margin:10px 0 22px;font-size:16px}.gt .btn{margin-top:auto}
+.solta{width:100%;border:2px dashed #ffffff80;border-radius:16px;padding:22px;margin-bottom:20px;font:600 15px/1.5 Inter,Arial,sans-serif}
+.gt ul{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.gt li a{display:block;padding:10px 14px;border-radius:99px;background:#ffffff14;font-size:15px;font-weight:600}
+.big{font:700 58px/1 Manrope,Arial,sans-serif;letter-spacing:-.05em;margin-bottom:12px}.big small{font-size:21px;letter-spacing:-.02em}
+#caminho{background:linear-gradient(#050a16,#071426)}
+.cm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:40px 0 28px;position:relative}
+.cm::before{content:'';position:absolute;left:10%;right:10%;top:35px;height:2px;background:linear-gradient(90deg,#ffb266,#69eacf,#5cf3dc,#bc98ff,#93ecaa)}
+.cm button{display:grid;justify-items:center;gap:12px;font-weight:700;font-size:16px;position:relative}
+.cm .icon{width:72px;height:72px;border-radius:50%;background:#0a1830;border:2px solid var(--ic)}
+.cm button[aria-pressed=true] .icon{background:var(--ic);color:#04101f}
+.cx{padding:26px 30px;border-radius:20px;background:#0e2038;font-size:19px;line-height:1.55;color:#eaf2fd}
+#acompanhe{background:#070f20}
+.ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);margin-top:14px}
+.ac h2{font-size:clamp(30px,2.8vw,42px)}
+.ac ol{list-style:none;margin:26px 0 0;padding:0}.ac li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid #ffffff1f}.ac li b{font-size:17px}.ac li p{font-size:15.5px;margin-top:3px}.ac time{color:var(--accent);font-weight:700;font-size:15px;padding-top:2px}
+.bars{display:flex;gap:3px;height:60px;margin:20px 0 12px}.bars[hidden]{display:none}.bars i{flex:1;max-width:14px;border-radius:3px;background:#36cdb5}.bars i.p{background:#ffbf5e}.bars i.n{background:#ffffff1c}
+.dis{font:700 clamp(38px,4vw,58px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.05em;color:#fff;margin:24px 0 8px}.dis[hidden]{display:none}
+@media(max-width:900px){.dq,.dm,.ac{grid-template-columns:minmax(0,1fr)}.gt{grid-template-columns:minmax(0,1fr)}.dm .lis{display:flex;overflow-x:auto;margin-inline:0}.dm .lis button{flex:none}.nv{padding:58px 0}}
+@media(max-width:640px){.cm{grid-template-columns:1fr;gap:14px}.cm::before{left:27px;right:auto;top:20px;bottom:20px;width:2px;height:auto}.cm button{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left}.cm .icon{width:56px;height:56px}.qd>div{padding:18px}.gt article{padding:24px}}
+.lk{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.nv[hidden]{display:none}.abas{background:#062a30;padding-top:46px;scroll-margin-top:74px}.abas[hidden]{display:none}.abas .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.abas button{min-height:50px;padding:0 20px;border-radius:99px;border:1px solid #ffffff36;color:#e8f0fc;font-weight:700;font-size:16px}.abas button:hover{border-color:var(--accent)}.abas button[aria-selected=true]{background:#e9fffb;border-color:#e9fffb;color:#04211d}
+.abas:not([hidden])~:is(#descubra,#demonstracoes,#gratis,#caminho){padding-top:40px;background:linear-gradient(#062a30,#050c1c)}
+@media(max-width:640px){.abas .wrap{display:grid;grid-template-columns:1fr 1fr}.abas button{padding:0 8px;font-size:15px}}

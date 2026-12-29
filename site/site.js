@@ -14,6 +14,17 @@ const cfg=window.CONCILIA_CONFIG||{};
 // Cabeçalho
 const topo=$('.topo');addEventListener('scroll',()=>topo?.classList.toggle('rolou',scrollY>8),{passive:true});
 $('.hamb')?.addEventListener('click',e=>{const ab=topo.classList.toggle('aberto');e.currentTarget.setAttribute('aria-expanded',ab)});
+const fecharMenu=()=>{topo?.classList.remove('aberto');$('.hamb')?.setAttribute('aria-expanded','false')};
+$$('.topo .menu a').forEach(a=>a.addEventListener('click',()=>{fecharMenu();const x=a.closest('details');if(x)x.open=false}));
+// Entrar: o último sistema aberto neste aparelho aparece primeiro (só no navegador; sem armazenamento, a lista de sempre)
+const ULT='jarvis-ultimo-sistema';let ult='';try{ult=localStorage.getItem(ULT)||''}catch{}
+$$('.topo details.ent').forEach(x=>{const a=[...x.querySelectorAll('[data-entrar]')].find(o=>o.dataset.entrar===ult);if(a){const c=a.cloneNode(true),t=c.querySelector('span'),s=d.createElement('small');c.classList.add('ult');s.textContent='Continuar no';t.prepend(s);x.querySelector('.susp-pain').prepend(c)}
+ x.addEventListener('click',e=>{const l=e.target.closest('[data-entrar]');if(l)try{localStorage.setItem(ULT,l.dataset.entrar)}catch{}})});
+// Busca: carregada só quando a pessoa abre (o botão, a tecla / ou Ctrl K); sem ela, o botão leva à Ajuda
+const bb=$('.topo [data-busca]');let buscaM;const buscar=()=>(buscaM??=import(new URL(bb.dataset.busca,location.href))).then(m=>m.abrir(bb.dataset.busca)).catch(()=>{location.href=bb.href});
+if(bb){bb.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();fecharMenu();buscar()}});
+ addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((k==='k'&&(e.ctrlKey||e.metaKey))||(k==='/'&&!e.ctrlKey&&!e.altKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))){e.preventDefault();buscar()}})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&topo?.classList.contains('aberto')&&!$('details.susp[open]')){fecharMenu();$('.hamb').focus()}});
 // Menus suspensos (Produtos, Entrar): um aberto por vez; fecham ao clicar fora e no Esc.
 const susp=$$('details.susp');susp.forEach(x=>x.addEventListener('toggle',()=>{if(x.open)susp.forEach(o=>{if(o!==x)o.open=false})}));
 d.addEventListener('click',e=>susp.forEach(x=>{if(x.open&&!x.contains(e.target))x.open=false}));

@@ -16,14 +16,6 @@ $('chapters').innerHTML=focusProducts.map((i,k)=>{
   stories[k].querySelector('.kicker').insertAdjacentHTML('afterbegin',p.icon);
   return '<a class="track" style="--ic:'+colors[i]+'" href="#pratica" data-show="'+i+'">'+icon(i)+'<div><strong><span>Jarvis </span>'+p.name+'</strong><small>'+sectors[k]+'</small></div></a>';
 }).join('');
-$('logins').innerHTML=order.map(i=>'<a class="flex" href="'+products[i].login+'">'+icon(i)+products[i].name+'</a>').join('');
-$('enter').onclick=()=>$('access').showModal();$('close').onclick=()=>$('access').close();
-$('access').onclick=e=>{if(e.target!==e.currentTarget)return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()};
-function menu(open){$('links').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',open)}
-$('menu').onclick=()=>menu(!$('links').classList.contains('open'));
-document.addEventListener('click',e=>{if(!$('menu').contains(e.target))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('links').classList.contains('open')){menu(false);$('menu').focus()}});
-
 // Quatro cenas, em um único relógio. A aba em segundo plano não consome quadros.
 const tracks=all('.track'), stage=$('stage'), sky=$('sky'), ctx=sky.getContext('2d');
 const media=matchMedia('(prefers-reduced-motion: reduce)');
@@ -140,7 +132,7 @@ function tick(now){
 }
 function sync(){
   cancelAnimationFrame(frame);previous=0;
-  if(!paused&&visible&&!held&&!document.hidden&&!$('access').open)frame=requestAnimationFrame(tick);
+  if(!paused&&visible&&!held&&!document.hidden)frame=requestAnimationFrame(tick);
 }
 let held=false;
 function holdTrial(){
@@ -161,7 +153,6 @@ function playback(stop){
 $('motion').onclick=()=>playback(!paused);
 media.addEventListener('change',()=>playback(media.matches));
 document.addEventListener('visibilitychange',sync);
-$('enter').addEventListener('click',sync);$('access').addEventListener('close',sync);
 new ResizeObserver(resize).observe($('show'));
 resize();playback(paused);
 
@@ -199,7 +190,7 @@ const play=$('play');
 let playing=!media.matches,inView=false,progress=0,position=0,since=0,cycle;
 function runWheel(){
   clearTimeout(cycle);
-  const active=inView&&playing&&!document.hidden&&!$('access').open;
+  const active=inView&&playing&&!document.hidden;
   pulseSection.classList.toggle('beating',active);
   if(!active)return;
   since=performance.now();
@@ -256,7 +247,6 @@ $('slides').addEventListener('focusin',()=>setPlay(false));
 $('slides').addEventListener('pointerdown',()=>setPlay(false));
 media.addEventListener('change',()=>setPlay(!media.matches));
 document.addEventListener('visibilitychange',runWheel);
-$('access').addEventListener('close',runWheel);$('enter').addEventListener('click',runWheel);
 new IntersectionObserver(([e])=>{inView=e.intersectionRatio>=.35;runWheel()},{threshold:[0,.35]}).observe(pulseSection);
 setPlay(playing);selectProduct(0);
 
