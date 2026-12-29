@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Adevis Atende — WhatsApp, e-mail, site e telefone",
+  "short_name": "Adevis Atende",
+  "description": "Quem espera há mais tempo primeiro, com o pedido e o boleto do cliente ao lado da conversa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0369a1",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../brand/adevis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Conversas",
+      "short_name": "Conversas",
+      "url": "./#/atende/movimentos/conversas",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fila e metas",
+      "short_name": "Fila e metas",
+      "url": "./#/atende/relatorios/metas",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Adevis Rural — talhões, agenda e LCDPR",
+  "short_name": "Adevis Rural",
+  "description": "O resultado de cada talhão, a agenda da safra e o livro-caixa do produtor com o arquivo da Receita.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#3f6f12",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../brand/adevis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Talhões",
+      "short_name": "Talhões",
+      "url": "./#/rural/movimentos/talhoes",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Livro-caixa",
+      "short_name": "Livro-caixa",
+      "url": "./#/rural/movimentos/caixa",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Adevis Licitações — editais, documentos e proposta",
+  "short_name": "Adevis Licitações",
+  "description": "Os editais que combinam com a empresa, os documentos em dia na data da sessão e até onde dá para baixar o preço.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#8a5200",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../brand/adevis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Editais",
+      "short_name": "Editais",
+      "url": "./#/licitacoes/movimentos/editais",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Documentos",
+      "short_name": "Documentos",
+      "url": "./#/licitacoes/arquivos/documentos",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

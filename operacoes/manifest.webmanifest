@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Adevis Operações — processos, produção, qualidade e manutenção",
+  "short_name": "Adevis Operações",
+  "description": "A máquina que parou, a rotina do dia, a qualidade e a manutenção na mesma tela, com cada área sabendo a sua parte.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../brand/adevis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Máquina parou",
+      "short_name": "Máquina parou",
+      "url": "./#/operacoes/movimentos/ocorrencias/nova",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Rotinas",
+      "short_name": "Rotinas",
+      "url": "./#/operacoes/movimentos/rotinas",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

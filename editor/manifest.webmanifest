@@ -1,0 +1,72 @@
+{
+  "id": "./",
+  "name": "Adevis Editor — fotos de produto para cada loja",
+  "short_name": "Adevis Editor",
+  "description": "A foto do produto pronta para o Mercado Livre, a Shopee, o Magalu, o Instagram e o site, uma a uma ou em lote.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#be185d",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../brand/adevis.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../brand/adevis-512-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Minhas fotos",
+      "short_name": "Minhas fotos",
+      "url": "./#/editor/movimentos/fotos",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fazer em lote",
+      "short_name": "Fazer em lote",
+      "url": "./#/editor/movimentos/lote",
+      "icons": [
+        {
+          "src": "../brand/adevis-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
