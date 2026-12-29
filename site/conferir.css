@@ -25,3 +25,11 @@
 .tg-form label{display:grid;gap:6px;font-weight:600;font-size:14px}.tg-form input{width:100%;min-height:46px;border:1px solid #9db3cf;border-radius:10px;padding:0 12px;font:inherit;color:#17263a;background:#fff}
 .tg-form .btn{justify-content:center;min-height:46px}.tg-form .tg-nota{font-size:13px}.tg-form a:not(.btn){color:#1b55c0;text-decoration:underline}.tg-form .tg-msg{color:#a11d16;font-weight:600}.tg-msg:empty{display:none}
 .tg-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:22px 0}.tg-grade h2{font-size:20px;margin:0 0 10px}.tg-grade ul{margin:0;padding-left:20px;line-height:1.8}
+/* Assinar com Pix (site/assinar.mjs) */
+.as-w{max-width:760px}.as-w h1+.as-cartao{margin-top:26px}.as-w h1{margin:0;font-size:clamp(30px,5vw,42px);outline:0}.as-w .as-sub{margin:10px 0 22px;color:var(--soft);font-size:17px}
+.as-cartao{border:1px solid var(--line);box-shadow:0 18px 50px #0b1a3312}.as-cartao h2{margin:0;font-size:22px;color:#17263a;overflow-wrap:anywhere}.as-cartao b{overflow-wrap:anywhere;color:#17263a}
+.as-cartao select{width:100%;min-width:0;min-height:46px;border:1px solid #9db3cf;border-radius:10px;padding:0 12px;font:inherit;color:#17263a;background:#fff;text-overflow:ellipsis}
+.as-total{font-size:16px}.as-total b{font-size:26px;margin:0 4px}.as-pe{margin:18px 0 0;color:var(--soft)}.as-pe a,.as-link{color:inherit;text-decoration:underline;font:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+.as-pagar{grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:center}.as-pagar strong{display:block;font:700 34px var(--fh);color:#17263a}.as-pagar p{margin:8px 0}.as-qr{border:1px solid #d5dfeb;border-radius:14px;padding:10px;background:#fff}.as-qr svg{display:block;width:100%;height:auto}
+.as-bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.as-cartao .as-bts .btn:not(.pri){color:#17263a;border:1px solid #9db3cf;background:#fff}.as-cod{width:100%;min-height:96px;border:1px solid #9db3cf;border-radius:10px;padding:10px;font:13px/1.4 monospace;color:#17263a;background:#fff}.as-cartao [data-msg2]{color:#1b55c0}
+@media(max-width:620px){.as-pagar{grid-template-columns:minmax(0,1fr)}.as-qr{width:min(100%,240px);margin:0 auto}.as-bts .btn{flex:1 1 140px}}

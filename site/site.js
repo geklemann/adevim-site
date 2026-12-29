@@ -59,7 +59,8 @@ $$('[data-orbita]').forEach(o=>{const sats=[...o.querySelectorAll('.orb-sat')],g
 if(d.querySelector('.vitrine img'))d.querySelector('.vitrine img').style.transition='opacity .25s';
 // Planos mensal / anual
 $$('.alterna button').forEach(b=>b.addEventListener('click',()=>{const anual=b.dataset.ciclo==='anual';$$('.alterna button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ciclo===b.dataset.ciclo));
- $$('[data-mensal]').forEach(el=>{el.textContent=anual?el.dataset.anual:el.dataset.mensal});$$('[data-obs-anual]').forEach(el=>{el.textContent=anual?el.dataset.obsAnual:el.dataset.obsMensal})}));
+ $$('[data-mensal]').forEach(el=>{el.textContent=anual?el.dataset.anual:el.dataset.mensal});$$('[data-obs-anual]').forEach(el=>{el.textContent=anual?el.dataset.obsAnual:el.dataset.obsMensal});
+ $$('a[data-assina]').forEach(a=>{a.href=a.getAttribute('href').replace(/&ciclo=anual$/,'')+(anual?'&ciclo=anual':'')})}));
 // Planos: abas por produto (o id do painel é a âncora: planos/#erp, #ecommerce, #contabilidade); data-antigo é a âncora de
 // antes (planos/#auditoria abre a aba do Jarvis Reforma, que era o Jarvis Auditor).
 const abasP=$$('.prod-abas [role=tab]');
