@@ -4,12 +4,12 @@
 const {products,plans}=JSON.parse(document.getElementById('catalogo-jarvis').textContent);
 const $=id=>document.getElementById(id);
 const all=sel=>Array.from(document.querySelectorAll(sel));
-const order=[3,4,6,2,0,1,5,7,8];
-const colors=['#69eacf','#bc98ff','#ffb266','#5cf3dc','#79c5ff','#93ecaa','#e3a7ff','#ffbb86','#83d2ff'];
+const order=[3,4,6,2,0,1,5,7,8,9,10,11,12,13,14,15];
+const colors=['#69eacf','#bc98ff','#ffb266','#5cf3dc','#79c5ff','#93ecaa','#e3a7ff','#ffbb86','#83d2ff','#35e0b4','#b1a5ff','#5cc9ff','#ff8fc8','#ffc04d','#a6dd5b','#ff9f80'];
 const icon=i=>'<span class="icon" style="--ic:'+colors[i]+'">'+products[i].icon+'</span>';
 const focusProducts=order.slice(0,4);
 const sectors=['Conferência fiscal','Pesquisa contábil','Gestão de equipes','Lucro por pedido'];
-const descriptions=['Vendas, notas, estoque, financeiro e produção','Prazos e documentos dos clientes','Repasses e margem por marketplace','Conferência de IBS e CBS por item','Roteiros e referências contábeis','Indicadores econômicos e câmbio','Avaliação e desenvolvimento de equipes','Exames, treinamentos e EPIs','Orçamentos, agenda e recebimentos'];
+const descriptions=['Vendas, notas, estoque, financeiro e produção','Prazos e documentos dos clientes','Repasses e margem por marketplace','Conferência de IBS e CBS por item','Roteiros e referências contábeis','Indicadores econômicos e câmbio','Avaliação e desenvolvimento de equipes','Exames, treinamentos e EPIs','Orçamentos, agenda e recebimentos','Máquinas, processos e rotinas','Prazos, assinatura e reajuste','WhatsApp, e-mail, site e telefone','Fotos de produto para cada loja','Editais, documentos e menor preço','Talhões, safra e livro-caixa','Taxas, manutenção e assembleia'];
 const stories=all('.story'), artwork=all('.visual');
 $('chapters').innerHTML=focusProducts.map((i,k)=>{
   const p=products[i];
@@ -157,9 +157,9 @@ new ResizeObserver(resize).observe($('show'));
 resize();playback(paused);
 
 // O coração usa o mesmo conjunto de produtos e endereços do catálogo.
-const wheel=[0,3,4,6,2,1,5,7,8];
+const wheel=[0,3,4,2,6,1,9,10,7,11,5,12,13,14,15,8];
 const profiles=[
-  ['O coração do Adevim.','Do pedido ao chão de fábrica, o ERP Core reúne vendas, notas, estoque, financeiro e produção. O ponto de venda também funciona sem internet.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros oito sistemas.'],
+  ['O coração do Adevim.','Do pedido ao chão de fábrica, o ERP Core reúne vendas, notas, estoque, financeiro e produção. O ponto de venda também funciona sem internet.','Nossa visão para o Core é reunir, em um só lugar, as informações dos outros sistemas.'],
   ['Cada cliente no prazo.','Organize contabilidade, escrita fiscal e folha por cliente. Veja qual documento falta, quem responde pela tarefa e quando ela vence.','O cliente envia documentos pelo portal e acompanha o protocolo.'],
   ['Quanto ficou para a loja?','Confira o repasse de cada venda no Mercado Livre, na Shopee e no Magalu. Entenda o peso das tarifas e do frete na sua margem.','Compare o resultado por pedido, anúncio e canal.'],
   ['Do erro à correção.','Antes de emitir ou depois de receber uma NF-e, localize divergências de IBS e CBS. Veja os campos identificados em destaque no XML e os itens marcados no DANFE.','O relatório de correção mostra o que precisa de revisão.'],
@@ -167,11 +167,18 @@ const profiles=[
   ['O cenário da próxima compra.','Acompanhe dólar, inflação e juros nas fontes oficiais. Simule o impacto de uma mudança de câmbio antes de negociar com o fornecedor.','Crie alertas para os indicadores que afetam os seus custos.'],
   ['O próximo passo de cada pessoa.','Transforme o feedback em um plano de desenvolvimento. Combine metas, defina prazos e acompanhe a evolução da equipe nas conversas individuais.','Reúna avaliações, trilhas de aprendizagem e planos de carreira.'],
   ['Proteção no dia a dia.','Veja quais exames ocupacionais vencem primeiro. Acompanhe os treinamentos obrigatórios e registre a entrega de equipamentos de proteção.','A equipe pode assinar a ficha de EPI pelo celular.'],
-  ['Do orçamento ao Pix.','Envie o orçamento por link, agende o serviço e emita o recibo. Veja o que ainda falta receber e como fechou o caixa do mês.','Acompanhe também o DAS e o limite anual de faturamento.']
+  ['Do orçamento ao Pix.','Envie o orçamento por link, agende o serviço e emita o recibo. Veja o que ainda falta receber e como fechou o caixa do mês.','Acompanhe também o DAS e o limite anual de faturamento.'],
+  ['A máquina parou. E agora?','O aviso nasce no celular, com foto. Manutenção, segurança e qualidade veem de quem é a vez, até a primeira peça liberada.','Os processos e as rotinas do dia também ficam no celular de quem faz.'],
+  ['O prazo avisa você.','Crie o contrato pelo modelo, assine pela internet e saiba a hora de renovar. O reajuste pelo IPCA sai com a conta aberta.','Já tem o contrato em PDF? O Adevim sugere as datas e o valor, e você confere.'],
+  ['Quem espera há mais tempo?','WhatsApp, e-mail, site e telefone na mesma fila. O pedido e o boleto do cliente aparecem ao lado da conversa.','Veja também por que as pessoas chamam e quanto esperam.'],
+  ['A foto que cada loja aceita.','Tire o fundo liso, escolha a loja e baixe a imagem no tamanho certo. Um produto ou vários de uma vez.','Se o preço mudar, a arte antiga aparece na lista para refazer.'],
+  ['Até onde dá para baixar?','Veja os editais que combinam com a empresa, os documentos na data da sessão e o menor preço que ainda dá lucro.','A preferência da pequena empresa entra na conta.'],
+  ['Quanto cada talhão deixou?','A safra, a agenda e o livro-caixa no mesmo lugar. Mude o preço da saca e veja o resultado na hora.','O arquivo do LCDPR sai pronto para o validador da Receita.'],
+  ['A conta aberta do prédio.','Quem pagou, o que vence e o rateio que fecha no centavo. Na assembleia, o quórum da lei aparece em cada votação.','Reservas e ocorrências também ficam registradas.']
 ];
-const points=[[50,43],[29,25],[50,20],[71,25],[78,45],[67,62],[50,70],[33,62],[22,45]];
-const sprites=['0 0','100% 0','','','','0 100%','','50% 100%','100% 100%'];
-const ids=['core','escritorio','ecommerce','reforma','normas','economia','pessoas','seguranca','mei'];
+const points=[[50,43],[27,20],[40,17],[60,17],[73,20],[82,32],[69,34],[80,48],[67,54],[62,68],[50,76],[38,68],[33,54],[20,48],[31,34],[18,32]];
+const sprites=['0 0','100% 0','','','','0 100%','','50% 100%','100% 100%','0 0','0 100%','100% 0','66.667% 100%','33.333% 0','33.333% 100%','66.667% 0'];
+const ids=['core','escritorio','ecommerce','reforma','normas','economia','pessoas','seguranca','mei',...'operacoes contratos atende editor licitacoes rural condominio'.split(' ').map(x=>'novo node-'+x)];
 const pulseSection=$('pratica');
 $('nodes').innerHTML=wheel.map((i,k)=>{
   const [x,y]=points[k], name='Adevim '+products[i].name;
@@ -265,7 +272,14 @@ const roteiros=[
  ['Escolha um indicador econômico','Consulte a cotação do dólar','Observe a variação no período'],
  ['Abra a ficha de um colaborador','Consulte uma avaliação','Confira os pontos a desenvolver'],
  ['Escolha um trabalhador','Confira os exames ocupacionais','Identifique o que vence primeiro'],
- ['Confira o faturamento acumulado','Compare com o limite do MEI','Consulte a próxima obrigação']
+ ['Confira o faturamento acumulado','Compare com o limite do MEI','Consulte a próxima obrigação'],
+ ['Abra uma máquina parada','Veja de quem é a vez','Confira o que falta para ela voltar'],
+ ['Veja o que vence primeiro','Abra um contrato','Simule o reajuste pelo IPCA'],
+ ['Abra a conversa que espera há mais tempo','Veja o pedido do cliente ao lado','Use uma resposta pronta'],
+ ['Escolha uma foto','Troque a loja e o fundo','Veja a arte com o preço antigo'],
+ ['Veja por que um edital combina','Confira o documento que vence antes da sessão','Calcule o menor preço'],
+ ['Compare os talhões','Mude o preço da saca','Abra o livro-caixa'],
+ ['Veja quem está com a taxa atrasada','Monte o rateio do mês','Abra a assembleia e marque os votos']
 ];
 const feitos=roteiros.map(()=>new Set());
 function montarRoteiro(i){

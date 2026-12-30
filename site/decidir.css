@@ -41,3 +41,4 @@
 @media(max-width:900px){.dc,.eco-wrap,.conf-duas{grid-template-columns:minmax(0,1fr)}.dc-res{position:static;padding:22px}.cena-txt{display:block}.cena-txt .btn{margin-top:18px}.cena{padding:36px 0}.eco-mapa button .ic{width:46px;height:46px;border-radius:14px}.eco-mapa button{font-size:12px}}
 @media(max-width:520px){.dc-num{grid-template-columns:1fr}.dispo li{padding:14px 0}.nov li{grid-template-columns:52px 1fr;gap:10px}.dc-total b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.cena-tela img{transition:none}.cena.on .cena-tela img{transform:none}.eco-mapa line.on{animation:none;stroke-dasharray:none}}
+@media(max-width:500px){.eco-mapa button .ic{width:38px;height:38px;border-radius:12px}.eco-mapa button .ic svg{width:19px;height:19px}.eco-mapa button{font-size:10.5px;gap:3px}}

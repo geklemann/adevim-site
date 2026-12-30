@@ -52,3 +52,7 @@
 .abas button{min-height:50px;padding:0 20px;border-radius:99px;border:1px solid #ffffff36;color:#e8f0fc;font-weight:700;font-size:16px}.abas button:hover{border-color:var(--accent)}.abas button[aria-selected=true]{background:#e9fffb;border-color:#e9fffb;color:#04211d}
 .abas:not([hidden])~:is(#descubra,#demonstracoes,#gratis,#caminho){padding-top:40px;background:linear-gradient(#062a30,#050c1c)}
 @media(max-width:640px){.abas .wrap{display:grid;grid-template-columns:1fr 1fr}.abas button{padding:0 8px;font-size:15px}}
+/* O nome (29/12/2026): a chamada para a página Sobre */
+.nome{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,11vw,160px) 0}.nome>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.nome::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040a1ae6 10%,#040a1a99 42%,transparent 72%)}.nome .kicker{margin-bottom:13px}.nome .btn{display:inline-flex;width:auto}.nome p{max-width:28em;margin:16px 0 26px;font-size:18px;color:#e3ecfa}
+@media(max-width:740px){.nome{padding:300px 0 56px}.nome>img{object-position:74% 50%}.nome::after{background:linear-gradient(0deg,#040a1af2 38%,transparent)}}

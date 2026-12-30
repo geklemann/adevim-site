@@ -75,6 +75,8 @@ export function recomendar(r, c) {
     const g = grupo(id), v = (esc ? n('empresas') : n('pessoas')) || 1;
     comBase(id, cabe(g, 'ate', v), esc ? `Para ${v} ${v === 1 ? 'empresa' : 'empresas'} da carteira.` : `${v} ${v === 1 ? 'pessoa' : 'pessoas'} para ${txt}.`, g);
   }
+  const time = n('usuarios') || 1;
+  for (const [id, txt] of [['operacoes', 'Máquina parada, processos e rotinas no celular'], ['atende', 'Uma fila só para todas as conversas'], ['contratos', 'O aviso antes do prazo e o reajuste calculado'], ['editor', 'A foto na regra de cada loja'], ['licitacoes', 'O edital que combina e o menor preço'], ['rural', 'O resultado de cada talhão e o livro-caixa'], ['condominio', 'As taxas, a manutenção e a assembleia']]) if (!esc && quer.has(id)) por(id, cabe(c[id].planos, 'ate', time), `${txt}, para ${time === 1 ? '1 pessoa' : `${time} pessoas`}.`, { planos: c[id].planos });
   if (quer.has('economia')) { const g = c.economia.planos; por('economia', g[esc ? 2 : 1], esc ? 'O CFO de até 5 empresas da carteira.' : 'Juros, inflação e câmbio nos números da sua empresa.', { planos: g }); }
   return out;
 }
